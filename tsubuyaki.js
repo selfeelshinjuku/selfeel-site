@@ -12,6 +12,7 @@
 (function () {
   "use strict";
   var FUJI_AVATAR = "https://drive.google.com/thumbnail?id=1fXO7VgvY_e2V-NlGqqZzpPXtLsj0XgiO&sz=w400";
+  var MUSE_AVATAR = "https://drive.google.com/thumbnail?id=13sXYvy6hZrJtIurLi8nYUQxEBvILPCAz&sz=w400";
   var boxes = document.querySelectorAll("[data-tsubuyaki]");
   if (!boxes.length) return;
 
@@ -30,7 +31,7 @@
   function card(p) {
     var avatar;
     if (p.author === "muse") {
-      avatar = '<span class="ts-avatar ts-avatar-muse" aria-hidden="true">む</span>';
+      avatar = '<img class="ts-avatar" src="' + MUSE_AVATAR + '" alt="" loading="lazy" />';
     } else {
       avatar = '<img class="ts-avatar" src="' + FUJI_AVATAR + '" alt="" loading="lazy" style="object-position:center 18%" />';
     }
