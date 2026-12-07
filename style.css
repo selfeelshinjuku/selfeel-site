@@ -808,3 +808,59 @@ footer.site-foot .foot-logo{margin:0 0 16px}
 .faq-photo{margin:0 0 12px;min-width:0}
 .faq-photo img{width:100%;height:auto;border-radius:var(--radius);display:block}
 .faq-photo figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+
+/* =========================================================
+   読みやすさ改善＋カテゴリ紹介カード＋つぶやきキャラクター
+   （2026-12-07 実機フィードバック反映）
+   ========================================================= */
+body{line-height:2}
+section.blk{padding:38px 0 6px}
+.sec-head{margin-bottom:18px}
+p.body-text{margin:0 0 18px}
+.doc p{margin:0 0 18px;line-height:2.05}
+.doc ul{margin:0 0 18px}
+.sec-head-lg p{line-height:2}
+.news-item{padding:26px 4px}
+.news-item h3{margin:0 0 8px}
+.news-item p{line-height:2.05}
+.news-full .news-item{padding:30px 4px}
+.concept-copy p{margin:0 0 22px;line-height:2.15}
+.rec-card p{line-height:2.05}
+.step p{line-height:2}
+.course-card .catch{line-height:1.95}
+.opt-card p{line-height:1.95}
+.flow .d{line-height:1.95}
+.voice-card p{line-height:2}
+.tool-card p{line-height:2}
+.faq-item{padding:20px 22px;margin:0 0 14px}
+.faq-item .faq-a p{line-height:2}
+.ts-text{line-height:2}
+.info-table th,.info-table td{padding:17px 6px;line-height:1.95}
+.access-table th,.access-table td{padding:17px 6px;line-height:1.95}
+.doc-table th,.doc-table td{line-height:1.95}
+.lead{line-height:2.1}
+.panel-note{line-height:2}
+.cat-lead{line-height:1.95}
+.cat-sec[id]{scroll-margin-top:90px}
+/* メニュー一覧：カテゴリ紹介カード（2026-12-07 作り直し） */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){ .menu-grid{grid-template-columns:1fr} }
+.menu-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 28px 24px;min-width:0}
+.menu-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.menu-head .s-num{font-family:var(--latin);font-size:31px;color:var(--terra);font-weight:600;line-height:1.2}
+.menu-latin{font-family:var(--latin);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);margin:0 0 2px;font-weight:600}
+.menu-head h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:0;letter-spacing:.06em;color:var(--brown)}
+.menu-intro{font-size:14.5px;color:var(--ink);line-height:2.05;margin:0 0 18px}
+.menu-courses-label{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--terra-deep);margin:0 0 10px}
+.menu-courses{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.menu-courses li{font-size:13.5px;background:var(--card2);border:1px solid var(--line-soft);border-radius:999px;padding:5px 14px;color:var(--brown)}
+.menu-links{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px dashed var(--line);padding-top:16px}
+.menu-links a{font-size:14px;font-weight:700;color:var(--terra-deep);text-decoration:none;border-bottom:1px solid var(--terra);padding-bottom:2px}
+/* つぶやきコーナーのキャラクター紹介（2026-12-07） */
+.ts-chars{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 26px}
+.ts-char{margin:0;flex:1 1 220px;max-width:340px;min-width:0}
+.ts-char img{width:100%;height:210px;object-fit:cover;object-position:center 22%;border-radius:var(--radius);box-shadow:var(--shadow)}
+.ts-char figcaption{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ts-char-name{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--brown)}
+.ts-char-role{font-size:12px;color:var(--terra-deep);font-weight:700;letter-spacing:.06em}
+@media (max-width:560px){ .ts-char img{height:170px} }
