@@ -961,3 +961,74 @@ html.avail-lock,html.avail-lock body{overflow:hidden}
   .news-full .news-item:first-child{padding-top:26px}
   .news-card{padding:26px 20px}
 }
+
+/* =========================================================
+   ページヒーロー（男女別コース一覧）修正（2026-12-07 第6弾）
+   もとは高さ固定（SP 220px）の写真に絶対配置で文字を重ねて
+   いたため、英字ラベルが上端で、リード文の最終行が下端で
+   切れていた。写真を全面敷きにし、文字側は通常フローで
+   内容に応じて伸びる構造に変更。あわせて濃茶の
+   グラデーションを重ね、白文字の可読性を上げる。
+   ========================================================= */
+.page-hero img{position:absolute;inset:0;height:100%;opacity:.55}
+.page-hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, rgba(38,27,16,.66) 0%, rgba(38,27,16,.48) 42%, rgba(38,27,16,.82) 100%)}
+.page-hero-inner{position:relative;inset:auto;z-index:2;min-height:320px;padding:58px 0 54px}
+@media (max-width:640px){
+  .page-hero img{height:100%}
+  .page-hero-inner{min-height:0;padding:46px 0 44px}
+}
+
+/* =========================================================
+   SNSリンク（サロン用Instagram／Facebook）2026-12-07
+   フッター全ページ＋店舗情報まわり（トップ／店舗案内／アクセス）。
+   音楽専用 @selfeel.music はサロンサイトには載せない。
+   ========================================================= */
+.sns-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 18px;border:1px solid var(--terra);border-radius:999px;color:var(--terra-deep);text-decoration:none;font-size:13.5px;letter-spacing:.05em;line-height:1;background:transparent}
+.sns-btn svg{width:18px;height:18px;flex:0 0 auto}
+.sns-btn:hover{background:var(--accent-soft)}
+.foot-sns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:2px 0 12px}
+footer.site-foot .foot-sns{margin:0 0 14px}
+footer.site-foot .sns-btn{border-color:rgba(247,240,225,.45);color:#e9dcc2}
+footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
+.sns-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.info-table .sns-links,.access-table .sns-links{display:inline-flex;margin-top:0;vertical-align:middle}
+
+/* =========================================================
+   トップページ：常時表示の予約状況フローティングボタン（2026-12-07 追加）
+   トップはヘッダー（.site-head）がスクロールで流れるため、予約状況だけは
+   左下に小さなピル型ボタンで常時表示する。位置は「トップへ戻る」(.to-top) の
+   左右対称（左側）で、下部固定バー（.mobile-bar）とは重ならない高さに置く。
+   動作はヘッダーの .status-btn と同じ（data-avail-open でオーバーレイ表示）。
+   ========================================================= */
+.float-status{
+  position:fixed;left:18px;bottom:26px;z-index:65;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:9px 18px;border-radius:999px;
+  background:color-mix(in srgb, var(--terra) 95%, transparent);
+  color:#fff;text-decoration:none;
+  font-size:14px;font-weight:700;letter-spacing:.08em;
+  box-shadow:0 8px 22px rgba(66,40,15,.30);
+  backdrop-filter:blur(4px);
+}
+.float-status svg{width:16px;height:16px;flex:0 0 auto}
+.float-status:hover{background:var(--terra-deep)}
+@media (max-width:820px){
+  .float-status{left:14px;bottom:calc(118px + env(safe-area-inset-bottom))}
+}
+
+/* =========================================================
+   トップページ「学ぶ・みつめる・持ち帰る」カード＋関連ページ導線（2026-12-07 追加）
+   レッスン／カウンセリング／アイテムの3ページへの目立つ入口。
+   カードは .menu-card と同じ世界観（カード地・枠線・影・角丸）で揃える。
+   .rel-note はコース詳細ページの文脈導線（該当コースのみ1行）用。
+   ========================================================= */
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:900px){ .more-grid{grid-template-columns:1fr} }
+.more-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-decoration:none;min-width:0}
+.more-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.more-body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;flex:1}
+.more-name{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--brown);line-height:1.5}
+.more-desc{font-size:13.5px;color:var(--muted);line-height:1.9;flex:1}
+.more-link{color:var(--terra-deep);font-size:13.5px;font-weight:700;letter-spacing:.05em}
+.rel-note{margin:16px 0 0;font-size:13.5px;color:var(--muted);line-height:1.9}
+.rel-note a{color:var(--terra-deep);font-weight:700}
