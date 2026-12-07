@@ -1,0 +1,68 @@
+/* =========================================================
+   ミニふじくんのつぶやき 描画スクリプト
+   tsubuyaki.json を読み、[data-tsubuyaki] の要素に
+   投稿カードを新しい順に描画する。
+   data-limit="3" のように件数を絞れる。
+   投稿データの形式:
+     { "posts": [ { "author": "fujikun" | "muse",
+                    "name": "ミニふじくん", "role": "予約コンシェルジュ",
+                    "date": "2026-12-05T15:40:00+09:00",
+                    "text": "本文（改行可）" }, ... ] }
+   ========================================================= */
+(function () {
+  "use strict";
+  var FUJI_AVATAR = "https://drive.google.com/thumbnail?id=1fXO7VgvY_e2V-NlGqqZzpPXtLsj0XgiO&sz=w400";
+  var boxes = document.querySelectorAll("[data-tsubuyaki]");
+  if (!boxes.length) return;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmt(dstr) {
+    var d = new Date(dstr);
+    if (isNaN(d.getTime())) return esc(dstr);
+    var hh = ("0" + d.getHours()).slice(-2);
+    var mm = ("0" + d.getMinutes()).slice(-2);
+    return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + hh + ":" + mm;
+  }
+  function card(p) {
+    var avatar;
+    if (p.author === "muse") {
+      avatar = '<span class="ts-avatar ts-avatar-muse" aria-hidden="true">む</span>';
+    } else {
+      avatar = '<img class="ts-avatar" src="' + FUJI_AVATAR + '" alt="" loading="lazy" style="object-position:center 18%" />';
+    }
+    var text = esc(p.text).replace(/\n/g, "<br />");
+    return '<article class="ts-post">' + avatar +
+      '<div class="ts-main"><div class="ts-head">' +
+      '<span class="ts-name">' + esc(p.name) + '</span>' +
+      '<span class="ts-role">' + esc(p.role) + '</span>' +
+      '<time class="ts-time" datetime="' + esc(p.date) + '">' + fmt(p.date) + '</time>' +
+      '</div><p class="ts-text">' + text + '</p></div></article>';
+  }
+  function render(posts) {
+    var sorted = posts.slice().sort(function (a, b) {
+      return new Date(b.date) - new Date(a.date);
+    });
+    boxes.forEach(function (box) {
+      var limit = parseInt(box.getAttribute("data-limit") || "0", 10);
+      var list = limit > 0 ? sorted.slice(0, limit) : sorted;
+      box.innerHTML = list.length
+        ? list.map(card).join("")
+        : '<p class="ts-note">つぶやきは、もう少ししたら始まります。</p>';
+    });
+  }
+  boxes.forEach(function (box) {
+    box.innerHTML = '<p class="ts-note">つぶやきを読み込んでいます…</p>';
+  });
+  fetch("tsubuyaki.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function (data) { render((data && data.posts) || []); })
+    .catch(function () {
+      boxes.forEach(function (box) {
+        box.innerHTML = '<p class="ts-note">つぶやきを読み込めませんでした。少し時間をおいて、もう一度開いてみてください。</p>';
+      });
+    });
+})();

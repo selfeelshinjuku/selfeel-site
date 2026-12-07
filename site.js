@@ -1,0 +1,208 @@
+/* =========================================================
+   セルフィール新宿 本番サイト 共通スクリプト
+   - ページトップへ戻る
+   - トップページの男女タブ
+   - スクロール時のフェードイン
+   - 画像の二段構え解決（ライブJSONの img → 同梱 images.json）
+   - コース詳細ページの料金計算と予約引き継ぎ
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var GAS_URL = "https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+  var RESERVE_URL = "https://selfeelshinjuku.github.io/yoyaku2/";
+
+  function driveThumb(idOrUrl, w) {
+    if (!idOrUrl) return null;
+    var v = String(idOrUrl).trim();
+    if (!v) return null;
+    if (/^https?:\/\//.test(v)) return v;
+    if (/^[A-Za-z0-9_-]{10,}$/.test(v)) {
+      return "https://drive.google.com/thumbnail?id=" + v + "&sz=w" + (w || 1200);
+    }
+    return null;
+  }
+
+  /* ---------- ページトップへ戻る ---------- */
+  var toTop = document.getElementById("toTop");
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- トップページ：男女タブ ---------- */
+  var tabMen = document.getElementById("tab-men");
+  var tabWomen = document.getElementById("tab-women");
+  if (tabMen && tabWomen) {
+    var tabs = { men: tabMen, women: tabWomen };
+    var panels = {
+      men: document.getElementById("panel-men"),
+      women: document.getElementById("panel-women")
+    };
+    var select = function (key) {
+      Object.keys(tabs).forEach(function (k) {
+        var on = k === key;
+        tabs[k].setAttribute("aria-selected", on ? "true" : "false");
+        if (panels[k]) {
+          panels[k].classList.toggle("active", on);
+          if (on) panels[k].removeAttribute("hidden");
+          else panels[k].setAttribute("hidden", "");
+        }
+      });
+    };
+    tabMen.addEventListener("click", function () { select("men"); });
+    tabWomen.addEventListener("click", function () { select("women"); });
+    document.querySelectorAll("[data-goto-tab]").forEach(function (a) {
+      a.addEventListener("click", function () { select(a.getAttribute("data-goto-tab")); });
+    });
+  }
+
+  /* ---------- フェードイン ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (revealEls.length) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add("in"); });
+    }
+  }
+
+  /* ---------- 画像の二段構え解決 ----------
+     1) ライブJSON（予約マスター）に img があれば最優先
+     2) なければ同梱 images.json の対応表
+     どちらも取れなければ、HTMLに書かれた初期表示のまま */
+  function applyImages(live) {
+    var targets = document.querySelectorAll("[data-img-course],[data-img-option],[data-img-common]");
+    if (!targets.length) return;
+    fetch("images.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (local) {
+        targets.forEach(function (el) {
+          var url = null;
+          var ck = el.getAttribute("data-img-course");
+          var ok = el.getAttribute("data-img-option");
+          var mk = el.getAttribute("data-img-common");
+          if (live && ck && live.courses) {
+            var c = null;
+            for (var i = 0; i < live.courses.length; i++) {
+              if (live.courses[i].id === ck) { c = live.courses[i]; break; }
+            }
+            if (c && c.img) url = driveThumb(c.img, 1200);
+          }
+          if (!url && live && ok && live.options) {
+            for (var j = 0; j < live.options.length; j++) {
+              if (live.options[j].id === ok && live.options[j].img) {
+                url = driveThumb(live.options[j].img, 1200);
+                break;
+              }
+            }
+          }
+          if (!url && local) {
+            var id = null;
+            if (ck && local.courses) id = local.courses[ck];
+            if (!id && ok && local.options) id = local.options[ok];
+            if (!id && mk && local.common) id = local.common[mk];
+            if (id) url = driveThumb(id, 1200);
+          }
+          if (url && el.getAttribute("src") !== url) el.setAttribute("src", url);
+        });
+      });
+  }
+  var liveData = null;
+  try {
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+    fetch(GAS_URL, ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (timer) clearTimeout(timer); liveData = j; applyImages(liveData); })
+      .catch(function () { if (timer) clearTimeout(timer); applyImages(null); });
+  } catch (e) {
+    applyImages(null);
+  }
+
+  /* ---------- コース詳細：料金選択・オプション・予約引き継ぎ ---------- */
+  var dataEl = document.getElementById("pageData");
+  if (dataEl) {
+    var P = null;
+    try { P = JSON.parse(dataEl.textContent); } catch (e) { P = null; }
+    if (P) {
+      var selVi = P.defaultVariant || 0;
+      var selOpts = {}; // optionId -> price
+      var sumTime = document.getElementById("sumTime");
+      var sumOpts = document.getElementById("sumOpts");
+      var sumTotal = document.getElementById("sumTotal");
+      var bookBtn = document.getElementById("bookBtn");
+      var tileBook = document.getElementById("tileBook");
+      var yen = function (n) { return n.toLocaleString("ja-JP"); };
+      /* 所要時間の表記統一（2026-12-03決定）：60分以上は「◯時間」「◯時間◯分」 */
+      var fmtTime = function (mins) {
+        if (mins < 60) return mins + "分";
+        var h = Math.floor(mins / 60), m = mins % 60;
+        return m === 0 ? h + "時間" : h + "時間" + m + "分";
+      };
+
+      function reserveUrl() {
+        var ids = Object.keys(selOpts);
+        var u = RESERVE_URL + "?g=" + encodeURIComponent(P.gender) + "&c=" +
+          encodeURIComponent(P.courseId + ":" + selVi);
+        if (ids.length) u += "&o=" + encodeURIComponent(ids.join(","));
+        return u;
+      }
+      function render() {
+        var v = P.variants[selVi];
+        var optTotal = 0;
+        var names = [];
+        Object.keys(selOpts).forEach(function (id) {
+          optTotal += selOpts[id].price;
+          names.push(selOpts[id].name + "（+" + yen(selOpts[id].price) + "円）");
+        });
+        if (sumTime) sumTime.textContent = fmtTime(v.time) + "（" + yen(v.price) + "円）";
+        if (sumOpts) sumOpts.textContent = names.length ? names.join("、") : "なし";
+        if (sumTotal) sumTotal.textContent = yen(v.price + optTotal);
+        var url = reserveUrl();
+        if (bookBtn) bookBtn.setAttribute("href", url);
+        if (tileBook) tileBook.setAttribute("href", url);
+      }
+      var priceGrid = document.getElementById("priceGrid");
+      if (priceGrid) {
+        priceGrid.addEventListener("click", function (e) {
+          var btn = e.target.closest(".price-btn");
+          if (!btn) return;
+          priceGrid.querySelectorAll(".price-btn").forEach(function (b) {
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.setAttribute("aria-pressed", "true");
+          selVi = parseInt(btn.getAttribute("data-vi"), 10) || 0;
+          render();
+        });
+      }
+      var optGrid = document.getElementById("optGrid");
+      if (optGrid) {
+        optGrid.addEventListener("click", function (e) {
+          var btn = e.target.closest(".opt-btn");
+          if (!btn) return;
+          var on = btn.getAttribute("aria-pressed") === "true";
+          btn.setAttribute("aria-pressed", on ? "false" : "true");
+          var oid = btn.getAttribute("data-oid");
+          if (on) { delete selOpts[oid]; }
+          else {
+            selOpts[oid] = {
+              name: btn.getAttribute("data-name"),
+              price: parseInt(btn.getAttribute("data-price"), 10) || 0
+            };
+          }
+          render();
+        });
+      }
+      render();
+    }
+  }
+})();
