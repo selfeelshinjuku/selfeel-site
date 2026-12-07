@@ -866,3 +866,26 @@ p.body-text{margin:0 0 26px;line-height:2.15}
 .ts-char-name{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--brown)}
 .ts-char-role{font-size:12px;color:var(--terra-deep);font-weight:700;letter-spacing:.06em}
 @media (max-width:560px){ .ts-char img{height:170px} }
+
+/* =========================================================
+   予約状況ページ＋オーバーレイ（2026-12-07 追加）
+   ========================================================= */
+.avail-frame{display:block;width:100%;height:min(74vh,680px);min-height:420px;border:1px solid var(--line-soft);border-radius:12px;background:#fff}
+.avail-book-btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;border-radius:999px;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.06em;padding:10px 16px;text-align:center}
+.avail-book-btn:hover{background:var(--terra-deep)}
+.avail-overlay{position:fixed;inset:0;z-index:300;display:none}
+.avail-overlay.open{display:block}
+.avail-backdrop{position:absolute;inset:0;background:rgba(46,32,20,.55)}
+.avail-dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(700px,94vw);height:min(86vh,780px);background:var(--paper);border-radius:16px;box-shadow:0 24px 60px rgba(46,32,20,.35);display:flex;flex-direction:column;overflow:hidden}
+.avail-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--cream-2);border-bottom:1px solid var(--line-soft)}
+.avail-title{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--brown-deep);letter-spacing:.08em}
+.avail-close{appearance:none;border:1px solid var(--line-soft);background:var(--card);color:var(--brown);width:40px;height:40px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;flex:0 0 auto}
+.avail-iframe{flex:1 1 auto;width:100%;border:0;background:var(--paper)}
+html.avail-lock,html.avail-lock body{overflow:hidden}
+@media (max-width:640px){
+  .avail-dialog{width:100vw;height:100dvh;border-radius:0;left:0;top:0;transform:none}
+  .avail-frame{height:70vh;min-height:380px}
+}
+.avail-embed .topbar,.avail-embed .sub-foot,.avail-embed .mobile-bar,.avail-embed .to-top,.avail-embed .crumbs,.avail-embed .title-block,.avail-embed .sec-head,.avail-embed .sec-rule{display:none!important}
+.avail-embed main.wrap-narrow{padding-top:10px}
+.avail-embed .avail-frame{height:60vh;min-height:320px}

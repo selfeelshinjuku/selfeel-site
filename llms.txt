@@ -47,5 +47,6 @@
 - [初めての方へ](https://selfeel.net/guide.html)
 - [よくある質問](https://selfeel.net/guide.html#faq)
 - [アクセス](https://selfeel.net/access.html)
+- [予約状況](https://selfeel.net/availability.html)
 - [キャンセル・変更と遅延損害金について](https://selfeel.net/cancel.html)
 - [お知らせ](https://selfeel.net/news.html)

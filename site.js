@@ -205,4 +205,49 @@
       render();
     }
   }
+
+  /* ---------- 予約状況オーバーレイ ----------
+     各ページの「予約状況」ボタン（data-avail-open）で、空き状況だけを
+     小さな別窓（オーバーレイ）で開く。ページ遷移しないので、
+     コース紹介などを見ながら開閉できる。JS無効時は通常リンクとして
+     availability.html へ遷移する。 */
+  var availLinks = document.querySelectorAll("[data-avail-open]");
+  if (availLinks.length && !document.documentElement.classList.contains("avail-embed")) {
+    var availOverlay = document.createElement("div");
+    availOverlay.className = "avail-overlay";
+    availOverlay.innerHTML =
+      '<div class="avail-backdrop" data-avail-close></div>' +
+      '<div class="avail-dialog" role="dialog" aria-modal="true" aria-label="予約状況">' +
+      '<div class="avail-head"><span class="avail-title">予約状況</span>' +
+      '<button type="button" class="avail-close" data-avail-close aria-label="閉じる">&times;</button></div>' +
+      '<iframe class="avail-iframe" title="予約状況"></iframe>' +
+      "</div>";
+    document.body.appendChild(availOverlay);
+    var availIframe = availOverlay.querySelector(".avail-iframe");
+    var availLoaded = false;
+    var openAvail = function () {
+      if (!availLoaded) {
+        availIframe.src = "availability.html?embed=1";
+        availLoaded = true;
+      }
+      availOverlay.classList.add("open");
+      document.documentElement.classList.add("avail-lock");
+    };
+    var closeAvail = function () {
+      availOverlay.classList.remove("open");
+      document.documentElement.classList.remove("avail-lock");
+    };
+    availLinks.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        openAvail();
+      });
+    });
+    availOverlay.addEventListener("click", function (e) {
+      if (e.target.closest("[data-avail-close]")) closeAvail();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && availOverlay.classList.contains("open")) closeAvail();
+    });
+  }
 })();
