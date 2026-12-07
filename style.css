@@ -825,7 +825,7 @@ p.body-text{margin:0 0 26px;line-height:2.15}
 .news-item p{line-height:2.2}
 .news-full .news-item{padding:42px 6px}
 .concept-copy p{margin:0 0 30px;line-height:2.25}
-.concept-photo img{object-position:70% center}
+.concept-photo img{object-position:center}
 .rec-card p{line-height:2.15}
 .step p{line-height:2.1}
 .course-card .catch{line-height:2.05}
@@ -916,3 +916,48 @@ html.avail-lock,html.avail-lock body{overflow:hidden}
 .page-hero p:last-of-type{margin-bottom:0}
 .title-block p.lead{margin:0 0 12px}
 .title-block p.lead:last-of-type{margin-bottom:0}
+
+/* =========================================================
+   つぶやき読みやすさ改善（2026-12-07 追加指示）
+   投稿本文を文ごとの段落に分けた表示（tsubuyaki.js）に合わせ、
+   段落間・カード間の余白を広げて、密集した感じをなくす。
+   ========================================================= */
+.ts-list{gap:22px}
+.ts-post{padding:22px 24px}
+.ts-text{margin:12px 0 0}
+.ts-text p{margin:0 0 16px;font-size:14.5px;line-height:2.2;overflow-wrap:anywhere}
+.ts-text p:last-child{margin-bottom:0}
+@media (max-width:560px){ .ts-post{padding:18px 16px} }
+
+/* =========================================================
+   お知らせ表記の統一（2026-12-07 第5弾）：Jimdo 時代の形式
+   明るいクリーム地のカードに、日付→■タイトル→本文という並び。
+   本文は段落分けし、日付などが並ぶ箇所は1行ずつのリスト
+   （.news-lines）にして、ゆとりのある行間で見せる。
+   ========================================================= */
+.news-item{display:block;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 32px;margin:0 0 26px}
+.news-item:first-child{padding-top:30px}
+.news-full .news-item{padding:34px 36px;margin:0 0 26px}
+.news-full .news-item:first-child{padding-top:34px}
+.news-item time{display:block;margin:0 0 10px;font-size:13.5px}
+.news-item h3{font-family:var(--serif);font-size:18px;margin:0 0 16px;color:var(--brown);line-height:1.6}
+.news-full .news-item h3{font-size:19px}
+.news-body p{margin:0 0 16px;line-height:2.2}
+.news-body p:last-child{margin-bottom:0}
+.news-body .news-lines:last-child{margin-bottom:0}
+.news-lines{list-style:none;margin:0 0 16px;padding:0}
+.news-lines li{line-height:2.2;padding:2px 0}
+.news-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:var(--shadow);padding:38px 40px;margin:12px 0 10px}
+.news-card .news-date{font-size:13.5px;color:var(--terra-deep);font-weight:700;letter-spacing:.08em;margin:0 0 12px}
+.news-card h1{font-family:var(--serif);font-size:clamp(22px,5.4vw,30px);line-height:1.55;color:var(--brown);margin:0 0 24px}
+.news-card .doc p{margin:0 0 20px;line-height:2.2}
+.news-card .doc p:last-child{margin-bottom:0}
+.doc ul.news-lines{list-style:none;margin:0 0 20px;padding:0}
+.doc ul.news-lines li{line-height:2.2;padding:2px 0}
+@media (max-width:560px){
+  .news-item{padding:24px 20px}
+  .news-item:first-child{padding-top:24px}
+  .news-full .news-item{padding:26px 20px}
+  .news-full .news-item:first-child{padding-top:26px}
+  .news-card{padding:26px 20px}
+}

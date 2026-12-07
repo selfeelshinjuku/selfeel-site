@@ -28,6 +28,22 @@
     var mm = ("0" + d.getMinutes()).slice(-2);
     return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " + hh + ":" + mm;
   }
+  function textHtml(t) {
+    /* 投稿本文は変えず、表示だけ文ごとの段落に分ける（2026-12-07 追加指示）。
+       改行は段落の区切りとして扱い、各文を <p> にして余白を持たせる。 */
+    var chunks = String(t == null ? "" : t).split(/\n+/);
+    var ps = [];
+    chunks.forEach(function (c) {
+      var re = /[^。]*。/g, m, last = 0, sentences = [];
+      while ((m = re.exec(c)) !== null) { sentences.push(m[0]); last = re.lastIndex; }
+      if (c.slice(last).trim() !== "") sentences.push(c.slice(last));
+      sentences.forEach(function (s) {
+        if (s.trim() !== "") ps.push("<p>" + esc(s) + "</p>");
+      });
+    });
+    if (!ps.length) ps.push("<p>" + esc(t) + "</p>");
+    return '<div class="ts-text">' + ps.join("") + "</div>";
+  }
   function card(p) {
     var avatar;
     if (p.author === "muse") {
@@ -35,13 +51,12 @@
     } else {
       avatar = '<img class="ts-avatar" src="' + FUJI_AVATAR + '" alt="" loading="lazy" style="object-position:center 18%" />';
     }
-    var text = esc(p.text).replace(/\n/g, "<br />");
     return '<article class="ts-post">' + avatar +
       '<div class="ts-main"><div class="ts-head">' +
       '<span class="ts-name">' + esc(p.name) + '</span>' +
       '<span class="ts-role">' + esc(p.role) + '</span>' +
       '<time class="ts-time" datetime="' + esc(p.date) + '">' + fmt(p.date) + '</time>' +
-      '</div><p class="ts-text">' + text + '</p></div></article>';
+      '</div>' + textHtml(p.text) + '</div></article>';
   }
   function render(posts) {
     var sorted = posts.slice().sort(function (a, b) {
