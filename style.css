@@ -825,7 +825,7 @@ p.body-text{margin:0 0 26px;line-height:2.15}
 .news-item p{line-height:2.2}
 .news-full .news-item{padding:42px 6px}
 .concept-copy p{margin:0 0 30px;line-height:2.25}
-.concept-photo img{object-position:right center}
+.concept-photo img{object-position:70% center}
 .rec-card p{line-height:2.15}
 .step p{line-height:2.1}
 .course-card .catch{line-height:2.05}
@@ -889,3 +889,30 @@ html.avail-lock,html.avail-lock body{overflow:hidden}
 .avail-embed .topbar,.avail-embed .sub-foot,.avail-embed .mobile-bar,.avail-embed .to-top,.avail-embed .crumbs,.avail-embed .title-block,.avail-embed .sec-head,.avail-embed .sec-rule{display:none!important}
 .avail-embed main.wrap-narrow{padding-top:10px}
 .avail-embed .avail-frame{height:60vh;min-height:320px}
+
+/* =========================================================
+   読みやすさ改善 v3（2026-12-07 第4弾）：段落分割に合わせた余白の構造化
+   CSSの数値調整だけでは「塊」に見えたため、本文を意味の切れ目で
+   段落に分け（生成側で対応）、ここでは段落間の余白を明示する。
+   ========================================================= */
+.hero p.lead{margin:0 0 20px}
+.hero p.lead:last-of-type{margin-bottom:38px}
+.news-item{padding:46px 6px}
+.news-full .news-item{padding:50px 6px}
+.news-body p{margin:0 0 18px;line-height:2.25}
+.news-body p:last-child{margin-bottom:0}
+.sec-head-lg p:not(.latin){margin-top:18px}
+.menu-intro{margin:0 0 14px}
+.menu-courses-label{margin-top:12px}
+.step p{margin:0 0 10px}
+.step p:last-child{margin-bottom:0}
+.flow-note .fn-body{flex:1;min-width:min(240px,100%)}
+.flow-note .fn-body p{flex:none;min-width:0;margin:0 0 12px}
+.flow-note .fn-body p:last-child{margin-bottom:0}
+.final p{margin:0 auto 18px}
+.final p:last-of-type{margin-bottom:38px}
+.panel-note{margin:8px 0 14px}
+.page-hero p{margin:0 0 12px}
+.page-hero p:last-of-type{margin-bottom:0}
+.title-block p.lead{margin:0 0 12px}
+.title-block p.lead:last-of-type{margin-bottom:0}
