@@ -1032,3 +1032,67 @@ footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
 .more-link{color:var(--terra-deep);font-size:13.5px;font-weight:700;letter-spacing:.05em}
 .rel-note{margin:16px 0 0;font-size:13.5px;color:var(--muted);line-height:1.9}
 .rel-note a{color:var(--terra-deep);font-weight:700}
+
+/* =========================================================
+   店舗情報テーブル（.access-table／.info-table）のスマホはみ出し対策（2026-12-08 追加）
+   原因：th の white-space:nowrap と長いラベル（特商法ページの
+   「運営業者名・屋号（サロン名）」等）でテーブルの最小幅が画面幅を超え、
+   html,body の overflow-x:hidden により値の列が右端で切れて読めなかった。
+   対策：値セルは長い英字（URL等）でも折り返せるようにし、
+   画面幅560px以下ではラベルと値を縦積みに切り替える。PC表示は変えない。
+   あわせて .doc 内の長いURLリンクも、はみ出す場合のみ折り返す。
+   ========================================================= */
+.access-table td,.info-table td{overflow-wrap:anywhere}
+.doc a{overflow-wrap:anywhere}
+@media (max-width:560px){
+  .access-table,.access-table tbody,.access-table tr,
+  .info-table,.info-table tbody,.info-table tr{display:block;width:auto}
+  .access-table th,.access-table td,
+  .info-table th,.info-table td{display:block;width:auto;white-space:normal}
+  .access-table th,.info-table th{padding:18px 8px 0;border-bottom:none}
+  .access-table td,.info-table td{padding:4px 8px 18px}
+  .access-table tr:first-child th,.info-table tr:first-child th{border-top:1px solid var(--line)}
+  .access-table tr:first-child td,.info-table tr:first-child td{border-top:none}
+}
+
+/* =========================================================
+   選択ガイド・選択中バッジ（2026-12-08 時間／オプション選択の改善）
+   ・選択の案内文は選択肢の「上」に置き、目立つ帯として表示する
+   ・時間は初期状態を無選択にし、選んだものにだけ「✓ 選択中」バッジを出す
+   ========================================================= */
+.select-guide{
+  font-size:15.5px;font-weight:700;color:var(--terra-deep);
+  background:var(--accent-soft);border:1.5px solid var(--terra);border-radius:12px;
+  padding:13px 16px;margin:0 0 16px;line-height:1.75;
+}
+.select-guide-sub{display:block;font-size:12.5px;font-weight:400;color:var(--brown-soft);margin-top:5px;line-height:1.7}
+.select-guide.flash{animation:selectGuideFlash .55s ease-in-out 2}
+@keyframes selectGuideFlash{
+  0%,100%{box-shadow:0 0 0 0 rgba(217,108,44,0)}
+  50%{box-shadow:0 0 0 4px rgba(217,108,44,.45)}
+}
+.sel-badge{
+  display:none;position:absolute;top:-10px;left:10px;
+  background:var(--terra-deep);color:#fff;
+  font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px;line-height:1.6;
+  letter-spacing:.04em;white-space:nowrap;
+}
+.price-btn[aria-pressed="true"] .sel-badge{display:inline-block}
+.opt-btn{position:relative}
+.opt-btn .sel-badge{left:auto;right:12px}
+.opt-btn[aria-pressed="true"] .sel-badge{display:inline-block}
+.book-btn.is-waiting{background:var(--brown-soft)}
+.book-btn.is-waiting:hover{background:var(--brown-soft)}
+
+/* =========================================================
+   時間選択の下の案内（2026-12-08 オプション・組み合わせ欄への誘導）
+   ・時間選択肢の直下に置き、その下のオプション欄／組み合わせコース欄へ誘導する
+   ・選択ガイドの帯（.select-guide）とは別に、左線だけの落ち着いた本文調にする
+   ========================================================= */
+.below-guide{
+  margin:24px 2px 2px;padding:2px 0 2px 16px;
+  border-left:3px solid var(--terra);
+  color:var(--brown);font-size:14.5px;line-height:2.1;
+}
+.below-guide p{margin:0 0 10px}
+.below-guide p:last-child{margin-bottom:0}

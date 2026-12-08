@@ -134,7 +134,7 @@
     var P = null;
     try { P = JSON.parse(dataEl.textContent); } catch (e) { P = null; }
     if (P) {
-      var selVi = P.defaultVariant || 0;
+      var selVi = -1; // 時間は初期状態を無選択にする（2026-12-08 ユーザー指示）
       var selOpts = {}; // optionId -> price
       var sumTime = document.getElementById("sumTime");
       var sumOpts = document.getElementById("sumOpts");
@@ -157,19 +157,45 @@
         return u;
       }
       function render() {
-        var v = P.variants[selVi];
+        var v = selVi >= 0 ? P.variants[selVi] : null;
         var optTotal = 0;
         var names = [];
         Object.keys(selOpts).forEach(function (id) {
           optTotal += selOpts[id].price;
           names.push(selOpts[id].name + "（+" + yen(selOpts[id].price) + "円）");
         });
-        if (sumTime) sumTime.textContent = fmtTime(v.time) + "（" + yen(v.price) + "円）";
+        if (sumTime) sumTime.textContent = v ? fmtTime(v.time) + "（" + yen(v.price) + "円）" : "まだ選ばれていません";
         if (sumOpts) sumOpts.textContent = names.length ? names.join("、") : "なし";
-        if (sumTotal) sumTotal.textContent = yen(v.price + optTotal);
-        var url = reserveUrl();
-        if (bookBtn) bookBtn.setAttribute("href", url);
-        if (tileBook) tileBook.setAttribute("href", url);
+        if (sumTotal) sumTotal.textContent = v ? yen(v.price + optTotal) : "―";
+        if (bookBtn) {
+          if (v) {
+            bookBtn.setAttribute("href", reserveUrl());
+            bookBtn.textContent = "この内容で予約する";
+            bookBtn.classList.remove("is-waiting");
+          } else {
+            bookBtn.setAttribute("href", "#priceGrid");
+            bookBtn.textContent = "まずは時間を選んでください";
+            bookBtn.classList.add("is-waiting");
+          }
+        }
+        if (tileBook) tileBook.setAttribute("href", v ? reserveUrl() : RESERVE_URL);
+      }
+      if (bookBtn) {
+        bookBtn.addEventListener("click", function (e) {
+          if (selVi >= 0) return;
+          e.preventDefault();
+          var g = document.getElementById("priceGrid");
+          if (!g) return;
+          g.scrollIntoView({ behavior: "smooth", block: "center" });
+          var guide = g.parentElement ? g.parentElement.querySelector(".select-guide") : null;
+          if (guide) {
+            guide.classList.remove("flash");
+            void guide.offsetWidth;
+            guide.classList.add("flash");
+          }
+          var first = g.querySelector(".price-btn");
+          if (first) first.focus({ preventScroll: true });
+        });
       }
       var priceGrid = document.getElementById("priceGrid");
       if (priceGrid) {
