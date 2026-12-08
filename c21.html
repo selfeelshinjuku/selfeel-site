@@ -179,7 +179,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=20261207-9" />
+<link rel="stylesheet" href="style.css?v=20261208-2" />
 </head>
 <body class="sub">
 
@@ -222,10 +222,14 @@
   <section class="blk" aria-labelledby="h-price">
     <div class="sec-head"><span class="en">Price</span><h2 id="h-price">時間と料金</h2></div>
     <div class="sec-rule"></div>
+    <p class="select-guide">お時間をお選びください。<span class="select-guide-sub">時間を選ぶと、下の「ご予約内容」に反映されます。※表記料金は全て税込（10%）です。</span></p>
     <div class="price-grid" id="priceGrid" role="group" aria-label="時間の選択">
-<button type="button" class="price-btn" data-vi="0" aria-pressed="true"><span class="mins">1時間</span><span class="yen">8,000円</span></button>
+<button type="button" class="price-btn" data-vi="0" aria-pressed="false"><span class="sel-badge">✓ 選択中</span><span class="mins">1時間</span><span class="yen">8,000円</span></button>
     </div>
-    <p class="tax-note">※表記料金は全て税込（10%）です。時間を選ぶと、下の「ご予約内容」に反映されます。</p>
+    <div class="below-guide">
+      <p>この下に、このコースに追加できるオプションと、組み合わせられる別のコースをご用意しています。</p>
+      <p>お好みで選んで、あなただけの組み合わせにカスタマイズできます。</p>
+    </div>
   </section>
 
   <section class="blk" aria-labelledby="h-about">
@@ -260,27 +264,27 @@
   </section>
 
 <section class="blk" aria-labelledby="h-opt">
-    <div class="sec-head"><span class="en">Option</span><h2 id="h-opt">おすすめオプション</h2></div>
+    <div class="sec-head"><span class="en">Option</span><h2 id="h-opt">選択したコースに追加可能なオプション</h2></div>
     <div class="sec-rule"></div>
+    <p class="select-guide">追加したいオプションをタップでお選びください。<span class="select-guide-sub">タップで追加／解除できます。選んだオプションは、合計金額と「ご予約内容」に反映されます。</span></p>
     <div class="opt-list" id="optGrid">
-<button type="button" class="opt-btn" data-oid="O20" data-name="ホットリフレクソロジー" data-price="1500" aria-pressed="false"><span class="dot">✓</span><img class="o-thumb" src="https://drive.google.com/thumbnail?id=1ESUqk2ji71RQVvNBYpKH8k1BXHjoDKs4&sz=w400" alt="" loading="lazy" data-img-option="O20" /><span class="o-txt"><span class="o-name">ホットリフレクソロジー</span><br /><span class="o-desc">脚の冷えやむくみに温感ジェルをプラス。巡りを促す</span></span><span class="o-price">+1,500円</span></button>
-<button type="button" class="opt-btn" data-oid="O21" data-name="超音波レッグケア" data-price="3000" aria-pressed="false"><span class="dot">✓</span><img class="o-thumb" src="https://drive.google.com/thumbnail?id=1CESe0qkoTdrER2Mjmg_XTNWiCP4dhZXe&sz=w400" alt="" loading="lazy" data-img-option="O21" /><span class="o-txt"><span class="o-name">超音波レッグケア</span><br /><span class="o-desc">ふくらはぎのハリむくみが辛いならおすすめ！</span></span><span class="o-price">+3,000円</span></button>
-<button type="button" class="opt-btn" data-oid="O22" data-name="レイキヒーリング" data-price="3000" aria-pressed="false"><span class="dot">✓</span><img class="o-thumb" src="https://drive.google.com/thumbnail?id=19hUBv2BJN9YqylNj7SxuyzCDxSPVVISw&sz=w400" alt="" loading="lazy" data-img-option="O22" /><span class="o-txt"><span class="o-name">レイキヒーリング</span><br /><span class="o-desc">オーラや心的ストレスをクリアにするスピリチュアル体験を</span></span><span class="o-price">+3,000円</span></button>
+<button type="button" class="opt-btn" data-oid="O20" data-name="ホットリフレクソロジー" data-price="1500" aria-pressed="false"><span class="dot">✓</span><img class="o-thumb" src="https://drive.google.com/thumbnail?id=1ESUqk2ji71RQVvNBYpKH8k1BXHjoDKs4&sz=w400" alt="" loading="lazy" data-img-option="O20" /><span class="o-txt"><span class="o-name">ホットリフレクソロジー</span><br /><span class="o-desc">脚の冷えやむくみに温感ジェルをプラス。巡りを促す</span></span><span class="o-price">+1,500円</span><span class="sel-badge">✓ 選択中</span></button>
+<button type="button" class="opt-btn" data-oid="O21" data-name="超音波レッグケア" data-price="3000" aria-pressed="false"><span class="dot">✓</span><img class="o-thumb" src="https://drive.google.com/thumbnail?id=1CESe0qkoTdrER2Mjmg_XTNWiCP4dhZXe&sz=w400" alt="" loading="lazy" data-img-option="O21" /><span class="o-txt"><span class="o-name">超音波レッグケア</span><br /><span class="o-desc">ふくらはぎのハリむくみが辛いならおすすめ！</span></span><span class="o-price">+3,000円</span><span class="sel-badge">✓ 選択中</span></button>
+<button type="button" class="opt-btn" data-oid="O22" data-name="レイキヒーリング" data-price="3000" aria-pressed="false"><span class="dot">✓</span><img class="o-thumb" src="https://drive.google.com/thumbnail?id=19hUBv2BJN9YqylNj7SxuyzCDxSPVVISw&sz=w400" alt="" loading="lazy" data-img-option="O22" /><span class="o-txt"><span class="o-name">レイキヒーリング</span><br /><span class="o-desc">オーラや心的ストレスをクリアにするスピリチュアル体験を</span></span><span class="o-price">+3,000円</span><span class="sel-badge">✓ 選択中</span></button>
     </div>
-    <p class="tax-note">タップで追加／解除できます。選んだオプションは合計金額と予約内容に反映されます。</p>
   </section>
 <section class="blk" aria-labelledby="h-combo">
     <div class="sec-head"><span class="en">Combo</span><h2 id="h-combo">組み合わせできるコース</h2></div>
     <div class="sec-rule"></div>
     <div class="combo-list">
-<a class="combo" href="c20.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1xxMNLBB9l0L-TQKT6ZvaKHAocxEWFizb&sz=w400" alt="" loading="lazy" data-img-course="C20" /><span class="c-txt"><span class="c-name">リラックス整体</span><br /><span class="c-desc">バキバキしない整体でバランスを整える</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c20.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1uCpbENFNy1vSuzR84n3rM_-f0qpoo4zf&sz=w400" alt="" loading="lazy" data-img-course="C20" /><span class="c-txt"><span class="c-name">リラックス整体</span><br /><span class="c-desc">バキバキしない整体でバランスを整える</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c22.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1F59pSYUmWoBTldUTlhLPSgo-X0bL5MC6&sz=w400" alt="" loading="lazy" data-img-course="C22" /><span class="c-txt"><span class="c-name">足裏角質ケア</span><br /><span class="c-desc">かかとを中心に足裏をなめらかに</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c23.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=18INOM5QdNsM0PChdgOtJyGC1K6HWnfmb&sz=w400" alt="" loading="lazy" data-img-course="C23" /><span class="c-txt"><span class="c-name">SIXPAD30</span><br /><span class="c-desc">医療グレードEMSでフェムケア</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c27.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=19u5O9vUohGJCfGUHi-aDioLI4SOwFsoa&sz=w400" alt="" loading="lazy" data-img-course="C27" /><span class="c-txt"><span class="c-name">シンデレラフェイシャル</span><br /><span class="c-desc">肌質やコンディションに合わせたコスメで美顔器ケア</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c28.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1XajyWnamya_DCZ7CfpcENbiDXBdK5uov&sz=w400" alt="" loading="lazy" data-img-course="C28" /><span class="c-txt"><span class="c-name">MDNAフェイシャル</span><br /><span class="c-desc">MDNASKINコスメを贅沢に使う極上フェイシャル</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c28.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1FU-oR9VlrICSP2Y1kpyp74qAKuxjklxv&sz=w400" alt="" loading="lazy" data-img-course="C28" /><span class="c-txt"><span class="c-name">MDNAフェイシャル</span><br /><span class="c-desc">MDNASKINコスメを贅沢に使う極上フェイシャル</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c29.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=161jOJDLYJ-7TeyrxrZ9y3ixUprKFU-FO&sz=w400" alt="" loading="lazy" data-img-course="C29" /><span class="c-txt"><span class="c-name">アートセラピー</span><br /><span class="c-desc">簡単な描画を通して客観的に自分の本質を読み解く</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c30.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1h11Gv17o1wuA5FXVuCDRRQDx0aaI-yuT&sz=w400" alt="" loading="lazy" data-img-course="C30" /><span class="c-txt"><span class="c-name">アート＆クラフトセラピー</span><br /><span class="c-desc">超簡単な描画と気分を上げるアロマグッズをつくる</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c32.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=17lrlICh_FeguUDhz4dzrBd2QaQtzrOdd&sz=w400" alt="" loading="lazy" data-img-course="C32" /><span class="c-txt"><span class="c-name">アート＆ヘッドセラピー</span><br /><span class="c-desc">心と頭をケアしてスッキリと明日を迎える</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c30.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1K4blw9-0vJuhRQTj_BTRwxS94v6K52Sh&sz=w400" alt="" loading="lazy" data-img-course="C30" /><span class="c-txt"><span class="c-name">アート＆クラフトセラピー</span><br /><span class="c-desc">超簡単な描画と気分を上げるアロマグッズをつくる</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c32.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1Te9VNCsOqL7mzeH1mdMtYcFTQNxZETqj&sz=w400" alt="" loading="lazy" data-img-course="C32" /><span class="c-txt"><span class="c-name">アート＆ヘッドセラピー</span><br /><span class="c-desc">心と頭をケアしてスッキリと明日を迎える</span></span><span class="c-arrow">›</span></a>
     </div>
   </section>
 

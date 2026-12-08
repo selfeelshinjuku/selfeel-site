@@ -179,7 +179,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=20261207-9" />
+<link rel="stylesheet" href="style.css?v=20261208-2" />
 </head>
 <body class="sub">
 
@@ -222,10 +222,14 @@
   <section class="blk" aria-labelledby="h-price">
     <div class="sec-head"><span class="en">Price</span><h2 id="h-price">時間と料金</h2></div>
     <div class="sec-rule"></div>
+    <p class="select-guide">お時間をお選びください。<span class="select-guide-sub">時間を選ぶと、下の「ご予約内容」に反映されます。※表記料金は全て税込（10%）です。</span></p>
     <div class="price-grid" id="priceGrid" role="group" aria-label="時間の選択">
-<button type="button" class="price-btn" data-vi="0" aria-pressed="true"><span class="mins">1時間</span><span class="yen">8,000円</span></button>
+<button type="button" class="price-btn" data-vi="0" aria-pressed="false"><span class="sel-badge">✓ 選択中</span><span class="mins">1時間</span><span class="yen">8,000円</span></button>
     </div>
-    <p class="tax-note">※表記料金は全て税込（10%）です。時間を選ぶと、下の「ご予約内容」に反映されます。</p>
+    <div class="below-guide">
+      <p>この下に、このコースに追加できるオプションと、組み合わせられる別のコースをご用意しています。</p>
+      <p>お好みで選んで、あなただけの組み合わせにカスタマイズできます。</p>
+    </div>
   </section>
 
   <section class="blk" aria-labelledby="h-about">
@@ -259,36 +263,36 @@
   </section>
 
 <section class="blk" aria-labelledby="h-opt">
-    <div class="sec-head"><span class="en">Option</span><h2 id="h-opt">おすすめオプション</h2></div>
+    <div class="sec-head"><span class="en">Option</span><h2 id="h-opt">選択したコースに追加可能なオプション</h2></div>
     <div class="sec-rule"></div>
+    <p class="select-guide">追加したいオプションをタップでお選びください。<span class="select-guide-sub">タップで追加／解除できます。選んだオプションは、合計金額と「ご予約内容」に反映されます。</span></p>
     <div class="opt-list" id="optGrid">
-<button type="button" class="opt-btn" data-oid="O01" data-name="ヘッド&amp;SIXPAD" data-price="4500" aria-pressed="false"><span class="dot">✓</span><img class="o-thumb" src="https://drive.google.com/thumbnail?id=1ZYpWkSKdQbp0PQatquVWkzngPo-90OLY&sz=w400" alt="" loading="lazy" data-img-option="O01" /><span class="o-txt"><span class="o-name">ヘッド&amp;SIXPAD</span><br /><span class="o-desc">頭と目の疲れをケアしながら骨盤周辺も同時にメンテ</span></span><span class="o-price">+4,500円</span></button>
+<button type="button" class="opt-btn" data-oid="O01" data-name="ヘッド&amp;SIXPAD" data-price="4500" aria-pressed="false"><span class="dot">✓</span><img class="o-thumb" src="https://drive.google.com/thumbnail?id=1ZYpWkSKdQbp0PQatquVWkzngPo-90OLY&sz=w400" alt="" loading="lazy" data-img-option="O01" /><span class="o-txt"><span class="o-name">ヘッド&amp;SIXPAD</span><br /><span class="o-desc">頭と目の疲れをケアしながら骨盤周辺も同時にメンテ</span></span><span class="o-price">+4,500円</span><span class="sel-badge">✓ 選択中</span></button>
     </div>
-    <p class="tax-note">タップで追加／解除できます。選んだオプションは合計金額と予約内容に反映されます。</p>
   </section>
 <section class="blk" aria-labelledby="h-combo">
     <div class="sec-head"><span class="en">Combo</span><h2 id="h-combo">組み合わせできるコース</h2></div>
     <div class="sec-rule"></div>
     <div class="combo-list">
-<a class="combo" href="c01.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1TdpSU1-egmnhbLdNWTOXcnNRQ_TBuTBx&sz=w400" alt="" loading="lazy" data-img-course="C01" /><span class="c-txt"><span class="c-name">メンズアロマ</span><br /><span class="c-desc">定番のオイルマッサージを受けるなら</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c02.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1QT8_gPIIDuqmWp4NpyYgfKrPht3RCkY1&sz=w400" alt="" loading="lazy" data-img-course="C02" /><span class="c-txt"><span class="c-name">筋膜オイルリンパ整体</span><br /><span class="c-desc">メンズアロマの進化版（旧:筋膜オイル整体）</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c03.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=15Imk3xsH8e93sBjtfc9_I0YA4KhVN6KI&sz=w400" alt="" loading="lazy" data-img-course="C03" /><span class="c-txt"><span class="c-name">メンズブースト</span><br /><span class="c-desc">下半身の巡りを促し活力と精力アップに</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c04.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1ufXrkH6f69Q-FfWxQb38nXt-XIIH7Jog&sz=w400" alt="" loading="lazy" data-img-course="C04" /><span class="c-txt"><span class="c-name">SIXPAD 30</span><br /><span class="c-desc">医療グレードＥＭＳで筋力強化</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c06.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=11rBJSGYPond1iDjcLBRj3pRQ05yFLI5t&sz=w400" alt="" loading="lazy" data-img-course="C06" /><span class="c-txt"><span class="c-name">リラックスセット</span><br /><span class="c-desc">整体とリフレクソロジーのセット</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c07.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1f3UmGkjyq-qiGBL5s0OVkOiLIk-FLzYS&sz=w400" alt="" loading="lazy" data-img-course="C07" /><span class="c-txt"><span class="c-name">リラックス整体</span><br /><span class="c-desc">バキバキしない整体でバランスを整える</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c01.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1z4yNZa9sGZ63zjP8g4hDDYB3omx8isK9&sz=w400" alt="" loading="lazy" data-img-course="C01" /><span class="c-txt"><span class="c-name">メンズアロマ</span><br /><span class="c-desc">定番のオイルマッサージを受けるなら</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c02.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=11IXRRdNAgGWyXyXRm_ycLcznFYS8cE5Z&sz=w400" alt="" loading="lazy" data-img-course="C02" /><span class="c-txt"><span class="c-name">筋膜オイルリンパ整体</span><br /><span class="c-desc">メンズアロマの進化版（旧:筋膜オイル整体）</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c03.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1_NHR-KHF2KwBYON0i0yxNx8c-bYOOKvN&sz=w400" alt="" loading="lazy" data-img-course="C03" /><span class="c-txt"><span class="c-name">メンズブースト</span><br /><span class="c-desc">下半身の巡りを促し活力と精力アップに</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c04.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1ivbC7mpEhivhUaIydTF56tJEgTNN-JIx&sz=w400" alt="" loading="lazy" data-img-course="C04" /><span class="c-txt"><span class="c-name">SIXPAD 30</span><br /><span class="c-desc">医療グレードＥＭＳで筋力強化</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c06.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=10itH76cFcEwcnJaiBD7HSR6qNp4ZgZH1&sz=w400" alt="" loading="lazy" data-img-course="C06" /><span class="c-txt"><span class="c-name">リラックスセット</span><br /><span class="c-desc">整体とリフレクソロジーのセット</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c07.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1XkiNTo30fBIhIRCCuH7JCPnftCBdPCBe&sz=w400" alt="" loading="lazy" data-img-course="C07" /><span class="c-txt"><span class="c-name">リラックス整体</span><br /><span class="c-desc">バキバキしない整体でバランスを整える</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c08.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1Pe5E7MWibpt6xditnbBY8oGE2L-vKfxX&sz=w400" alt="" loading="lazy" data-img-course="C08" /><span class="c-txt"><span class="c-name">リフレクソロジー</span><br /><span class="c-desc">第2の心臓と云われる足裏からふくらはぎ施術</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c33.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=11yD83abY2ftcOVW-rB3_voxXOeSBW2ix&sz=w400" alt="" loading="lazy" data-img-course="C33" /><span class="c-txt"><span class="c-name">スクラブリンパケア</span><br /><span class="c-desc">スクラブ（あかすり）で全身の角質を落とし、リンパケアで仕上げるコース</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c34.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1DLhAOW06nK_xt8n2EpqLT0wv_LBtqVkJ&sz=w400" alt="" loading="lazy" data-img-course="C34" /><span class="c-txt"><span class="c-name">スリム集中ケア</span><br /><span class="c-desc">ウエストまわりを超音波でケアする痩身コース</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c34.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1aMQMKo5bY_42Kfil6qVEWiPD9BSXJp2B&sz=w400" alt="" loading="lazy" data-img-course="C34" /><span class="c-txt"><span class="c-name">スリム集中ケア</span><br /><span class="c-desc">ウエストまわりを超音波でケアする痩身コース</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c09.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1ALc_1VrayR7N7RHDVy6vfL8wPeuMa2ym&sz=w400" alt="" loading="lazy" data-img-course="C09" /><span class="c-txt"><span class="c-name">メンズマックス</span><br /><span class="c-desc">疲れがマックスな方に。頭顔体をケアするトータルケア</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c10.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1O_p21h2VHabSEOdrSxw7yoS2QuUokyGr&sz=w400" alt="" loading="lazy" data-img-course="C10" /><span class="c-txt"><span class="c-name">VIO脱毛アロマ</span><br /><span class="c-desc">VIO脱毛とメンズアロマのセットで満足度も◎</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c11.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1RfOa6FDwYCgHfwJ4fA5KvpR0Bbjmpm1X&sz=w400" alt="" loading="lazy" data-img-course="C11" /><span class="c-txt"><span class="c-name">ベーシックフェイシャル</span><br /><span class="c-desc">毛穴汚れなど肌ケアの基本のコース</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c12.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1J5VIPEiqNb1xw6bj8oFSLCMlJdXhoMC-&sz=w400" alt="" loading="lazy" data-img-course="C12" /><span class="c-txt"><span class="c-name">スペシャルフェイシャル</span><br /><span class="c-desc">肌ケア+シワたるみなど美顔器でケア</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c13.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1T8BmVJbjJoGYBYKsKSNU3n_eQKRXA3om&sz=w400" alt="" loading="lazy" data-img-course="C13" /><span class="c-txt"><span class="c-name">ロイヤルフェイシャル</span><br /><span class="c-desc">悩みやコンディションに合わせ高価格帯コスメでケア</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c14.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1nQCQ8s5FjcprZIzS4HuI8GW6Q16IP8-t&sz=w400" alt="" loading="lazy" data-img-course="C14" /><span class="c-txt"><span class="c-name">アートセラピー</span><br /><span class="c-desc">簡単な描画を通して客観的に自分の本質を読み解く</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c15.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1FmpFwy9esUHVH4gfhjquUcOZ3vpRSgnA&sz=w400" alt="" loading="lazy" data-img-course="C15" /><span class="c-txt"><span class="c-name">アート＆クラフトセラピー</span><br /><span class="c-desc">超簡単な描画と気分を上げるアロマグッズをつくる</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c15.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1jnzU1sm5QhGYzCqWwGcH4shHCOU3Zf75&sz=w400" alt="" loading="lazy" data-img-course="C15" /><span class="c-txt"><span class="c-name">アート＆クラフトセラピー</span><br /><span class="c-desc">超簡単な描画と気分を上げるアロマグッズをつくる</span></span><span class="c-arrow">›</span></a>
 <a class="combo" href="c16.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1mFp9oiORiSRY9Ot2uWpAjfCJgScfDc48&sz=w400" alt="" loading="lazy" data-img-course="C16" /><span class="c-txt"><span class="c-name">アート＆リラックスセット</span><br /><span class="c-desc">心と体をときほぐすセルフィールならではのセット</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c17.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1v5vcYO81VpT-Q4aKTJZ136mN4ps0RyWM&sz=w400" alt="" loading="lazy" data-img-course="C17" /><span class="c-txt"><span class="c-name">アート＆メンズアロマ</span><br /><span class="c-desc">心も体もまる裸になって自分をいたわる</span></span><span class="c-arrow">›</span></a>
-<a class="combo" href="c18.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1qe_67CekxdS_aumgNX9biMdLSyB6bJ8g&sz=w400" alt="" loading="lazy" data-img-course="C18" /><span class="c-txt"><span class="c-name">アート＆ヘッドセラピー</span><br /><span class="c-desc">心と頭をケアしてスッキリと明日を迎える</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c17.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=13ank9AosPNv6r8mqN_BRZYRyAHUaFr6u&sz=w400" alt="" loading="lazy" data-img-course="C17" /><span class="c-txt"><span class="c-name">アート＆メンズアロマ</span><br /><span class="c-desc">心も体もまる裸になって自分をいたわる</span></span><span class="c-arrow">›</span></a>
+<a class="combo" href="c18.html"><img class="c-thumb" src="https://drive.google.com/thumbnail?id=1Te9VNCsOqL7mzeH1mdMtYcFTQNxZETqj&sz=w400" alt="" loading="lazy" data-img-course="C18" /><span class="c-txt"><span class="c-name">アート＆ヘッドセラピー</span><br /><span class="c-desc">心と頭をケアしてスッキリと明日を迎える</span></span><span class="c-arrow">›</span></a>
     </div>
   </section>
 
