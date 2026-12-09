@@ -1096,3 +1096,30 @@ footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
 }
 .below-guide p{margin:0 0 10px}
 .below-guide p:last-child{margin-bottom:0}
+
+
+/* 施術の流れステップのサムネイル（2026-12-09追加） */
+.flow li{align-items:flex-start}
+.flow .f-thumb{flex:0 0 auto;width:96px;height:72px;object-fit:cover;border-radius:10px;margin-top:4px}
+@media (max-width:640px){.flow .f-thumb{width:76px;height:58px}}
+
+/* =========================================================
+   SIDE-U 案内（トップページ #sideu）（2026-12-09 追加）
+   ロゴボタン＋各部屋への直接リンク。ゆとりのある余白で配置する。
+   ========================================================= */
+.sideu-box{text-align:center}
+.sideu-logo{display:inline-block;width:min(320px,74%);transition:opacity .2s ease}
+.sideu-logo:hover{opacity:.85}
+.sideu-logo img{width:100%;height:auto}
+.sideu-lead{margin:24px 0 0;color:var(--muted);font-size:14.5px;line-height:2}
+.sideu-rooms-label{margin:44px 0 0;color:var(--brown);font-weight:700;font-size:15px}
+.sideu-rooms{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.sideu-rooms a,.sideu-room-off{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:12px 22px;border-radius:999px;
+  font-size:14.5px;font-weight:700;text-decoration:none;line-height:1.5;
+}
+.sideu-rooms a{background:var(--card);border:1.5px solid var(--terra);color:var(--terra-deep)}
+.sideu-rooms a:hover{background:var(--terra);color:#fff}
+.sideu-room-off{flex-direction:column;gap:0;padding:9px 22px;border:1.5px dashed var(--line);color:var(--muted);font-weight:500}
+.sideu-room-note{font-size:11.5px;font-weight:400}

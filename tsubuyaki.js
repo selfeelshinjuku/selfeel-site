@@ -1,13 +1,15 @@
 /* =========================================================
    ミニふじくんのつぶやき 描画スクリプト
-   tsubuyaki.json を読み、[data-tsubuyaki] の要素に
-   投稿カードを新しい順に描画する。
+   [data-tsubuyaki] の要素に投稿カードを新しい順に描画する。
    data-limit="3" のように件数を絞れる。
-   投稿データの形式:
-     { "posts": [ { "author": "fujikun" | "muse",
-                    "name": "ミニふじくん", "role": "コンシェルジュ",
-                    "date": "2026-12-05T15:40:00+09:00",
-                    "text": "本文（改行可）" }, ... ] }
+   データの読み込みは二段構え（2026-12-09 スプレッドシート連動）:
+     1) 予約マスターのライブJSON（GAS）の tsubuyaki を最優先
+     2) 取れない・空のときは同梱 tsubuyaki.json にフォールバック
+   投稿データの形式（どちらの経路も同じ）:
+     [ { "author": "fujikun" | "muse",
+         "name": "ミニふじくん", "role": "コンシェルジュ",
+         "date": "2026-12-05T15:40:00+09:00",
+         "text": "本文（改行可）" }, ... ]
    ========================================================= */
 (function () {
   "use strict";
@@ -70,15 +72,28 @@
         : '<p class="ts-note">つぶやきは、もう少ししたら始まります。</p>';
     });
   }
+  var GAS_URL = "https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+  function fromBundled() {
+    return fetch("tsubuyaki.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (data) { return (data && data.posts) || []; });
+  }
+  function showError() {
+    boxes.forEach(function (box) {
+      box.innerHTML = '<p class="ts-note">つぶやきを読み込めませんでした。少し時間をおいて、もう一度開いてみてください。</p>';
+    });
+  }
   boxes.forEach(function (box) {
     box.innerHTML = '<p class="ts-note">つぶやきを読み込んでいます…</p>';
   });
-  fetch("tsubuyaki.json", { cache: "no-cache" })
+  fetch(GAS_URL, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-    .then(function (data) { render((data && data.posts) || []); })
+    .then(function (data) {
+      var posts = (data && data.tsubuyaki) || [];
+      if (posts.length) { render(posts); return; }
+      fromBundled().then(render).catch(showError);
+    })
     .catch(function () {
-      boxes.forEach(function (box) {
-        box.innerHTML = '<p class="ts-note">つぶやきを読み込めませんでした。少し時間をおいて、もう一度開いてみてください。</p>';
-      });
+      fromBundled().then(render).catch(showError);
     });
 })();

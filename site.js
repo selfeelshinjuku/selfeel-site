@@ -116,13 +116,73 @@
         });
       });
   }
+  /* ---------- お知らせ（スプレッドシート連動） ----------
+     ライブJSONに news があれば、[data-news-live] の中身を差し替える。
+     取れない・空のときは、HTMLに書かれた同梱表示のまま（フォールバック）。
+     本文の行分けルール（「お知らせ」シートの書き方）:
+       ・「。」「！」「？」で終わる行は、文章の段落（<p>）にする
+       ・それ以外の行は、続く行とまとめて1行ずつのリスト（.news-lines）にする
+       ・空行は区切りとして扱う */
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function newsBodyHtml(body) {
+    var lines = String(body == null ? "" : body).split(/\r?\n/);
+    var out = [];
+    var list = [];
+    function flush() {
+      if (list.length) {
+        out.push('<ul class="news-lines">' + list.map(function (t) {
+          return "<li>" + escHtml(t) + "</li>";
+        }).join("") + "</ul>");
+        list = [];
+      }
+    }
+    lines.forEach(function (raw) {
+      var t = raw.trim();
+      if (!t) { flush(); return; }
+      if (/[。！？!?]$/.test(t)) { flush(); out.push("<p>" + escHtml(t) + "</p>"); }
+      else list.push(t);
+    });
+    flush();
+    return out.join("");
+  }
+  function newsDateLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    if (!m) return String(iso || "");
+    return m[1] + "." + m[2] + "/" + parseInt(m[3], 10);
+  }
+  function renderNews(live) {
+    var boxes = document.querySelectorAll("[data-news-live]");
+    if (!boxes.length || !live || !live.news || !live.news.length) return;
+    var items = live.news.slice().sort(function (a, b) {
+      var da = String(a.date || ""), db = String(b.date || "");
+      return da < db ? 1 : (da > db ? -1 : 0);
+    });
+    boxes.forEach(function (box) {
+      var limit = parseInt(box.getAttribute("data-news-limit") || "0", 10);
+      var list = limit > 0 ? items.slice(0, limit) : items;
+      if (!list.length) return;
+      box.innerHTML = list.map(function (n) {
+        var tag = n.tag ? '<span class="tag">' + escHtml(n.tag) + "</span>" : "";
+        return '<article class="news-item">' +
+          '<time datetime="' + escHtml(n.date || "") + '">' + escHtml(newsDateLabel(n.date)) + "</time>" +
+          "<h3>■" + escHtml(n.title || "") + tag + "</h3>" +
+          '<div class="news-body">' + newsBodyHtml(n.body) + "</div>" +
+          "</article>";
+      }).join("");
+    });
+  }
+
   var liveData = null;
   try {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
     fetch(GAS_URL, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (timer) clearTimeout(timer); liveData = j; applyImages(liveData); })
+      .then(function (j) { if (timer) clearTimeout(timer); liveData = j; applyImages(liveData); renderNews(liveData); })
       .catch(function () { if (timer) clearTimeout(timer); applyImages(null); });
   } catch (e) {
     applyImages(null);
