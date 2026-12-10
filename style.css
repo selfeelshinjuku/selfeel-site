@@ -1123,3 +1123,11 @@ footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
 .sideu-rooms a:hover{background:var(--terra);color:#fff}
 .sideu-room-off{flex-direction:column;gap:0;padding:9px 22px;border:1.5px dashed var(--line);color:var(--muted);font-weight:500}
 .sideu-room-note{font-size:11.5px;font-weight:400}
+
+/* =========================================================
+   トップ「学ぶ・みつめる・持ち帰る」を2カード化（2026-12-09 追加）
+   カウンセリングコースのカード削除に伴い、3列グリッドのままでは
+   右端に空白ができるため、2列＋中央寄せに上書きする。
+   ========================================================= */
+.more-grid{grid-template-columns:repeat(2,1fr);max-width:880px;margin:0 auto}
+@media (max-width:900px){ .more-grid{grid-template-columns:1fr;max-width:none} }
