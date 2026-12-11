@@ -531,6 +531,97 @@
   </div>
 </section>
 
+<div class="bookmark-box wrap reveal">
+  <p class="bookmark-lead">また来たくなったときのために、<br />このページをお気に入りに登録しておきませんか。</p>
+  <button class="bookmark-btn" id="bookmarkBtn" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-4 5.6-.8z" /></svg>
+    お気に入りに登録
+  </button>
+</div>
+
+<div class="bookmark-overlay" id="bookmarkOverlay" hidden>
+  <div class="bookmark-card" role="dialog" aria-modal="true" aria-labelledby="bookmarkTitle">
+    <button class="bookmark-close" id="bookmarkClose" type="button" aria-label="閉じる">×</button>
+    <h3 id="bookmarkTitle">お気に入り登録のしかた</h3>
+    <p class="bookmark-os">iPhoneのSafariの場合</p>
+    <p>1. 下の共有ボタン（四角に上矢印）を押す<br />2. 『ブックマークに追加』を選ぶ</p>
+    <p>ホーム画面に置きたいときは<br />『ホーム画面に追加』を選んでください。</p>
+    <p class="bookmark-os">AndroidのChromeの場合</p>
+    <p>右上のメニューから『ブックマークに追加』、<br />または『ホーム画面に追加』を選んでください。</p>
+    <button class="bookmark-ok" id="bookmarkOk" type="button">わかりました</button>
+  </div>
+</div>
+
+<style>
+/* お気に入り登録案内（トップページ）（2026-12-11 追加） */
+.bookmark-box{text-align:center;padding:8px 20px 72px}
+.bookmark-lead{margin:0 0 26px;color:var(--muted);font-size:14.5px;line-height:2.1}
+.bookmark-btn{
+  display:inline-flex;align-items:center;gap:9px;min-height:52px;
+  padding:13px 34px;border-radius:999px;cursor:pointer;
+  background:var(--card);border:1.5px solid var(--terra);color:var(--terra-deep);
+  font-size:15px;font-weight:700;letter-spacing:.04em;line-height:1.5;
+  font-family:inherit;transition:background .2s ease,color .2s ease;
+}
+.bookmark-btn svg{width:19px;height:19px;flex:0 0 auto}
+.bookmark-btn:hover{background:var(--terra);color:#fff}
+.bookmark-overlay{
+  position:fixed;inset:0;z-index:320;display:flex;align-items:center;justify-content:center;
+  padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+  background:rgba(46,32,20,.45);
+}
+.bookmark-overlay[hidden]{display:none}
+.bookmark-card{
+  position:relative;width:min(440px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:38px 30px 32px;text-align:center;color:var(--brown);
+  box-shadow:0 18px 50px rgba(46,32,20,.28);
+}
+.bookmark-card h3{margin:0 0 24px;font-size:19px;color:var(--brown-deep);letter-spacing:.04em}
+.bookmark-card p{margin:0 0 18px;font-size:14.5px;line-height:2.1;color:var(--muted)}
+.bookmark-card .bookmark-os{margin:26px 0 10px;font-weight:700;color:var(--terra-deep);font-size:15px}
+.bookmark-close{
+  position:absolute;top:10px;right:12px;width:44px;height:44px;
+  border:none;background:transparent;cursor:pointer;
+  font-size:26px;line-height:1;color:var(--muted);font-family:inherit;
+}
+.bookmark-ok{
+  margin-top:12px;min-height:50px;padding:12px 40px;border-radius:999px;cursor:pointer;
+  background:var(--terra);border:1.5px solid var(--terra);color:#fff;
+  font-size:15px;font-weight:700;letter-spacing:.04em;font-family:inherit;
+  transition:background .2s ease;
+}
+.bookmark-ok:hover{background:var(--terra-deep)}
+</style>
+
+<script>
+(function () {
+  var btn = document.getElementById("bookmarkBtn");
+  var overlay = document.getElementById("bookmarkOverlay");
+  if (!btn || !overlay) return;
+  function openCard() {
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    var ok = document.getElementById("bookmarkOk");
+    if (ok) ok.focus();
+  }
+  function closeCard() {
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+    btn.focus();
+  }
+  btn.addEventListener("click", openCard);
+  document.getElementById("bookmarkClose").addEventListener("click", closeCard);
+  document.getElementById("bookmarkOk").addEventListener("click", closeCard);
+  overlay.addEventListener("click", function (e) {
+    if (e.target === overlay) closeCard();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !overlay.hidden) closeCard();
+  });
+})();
+</script>
+
 <footer class="site-foot"><div class="foot-logo"><span class="logo-plate plate-sm"><img src="logo-a2-chotai.png" alt="セルフィール新宿" /></span></div>
   <nav class="foot-legal">
     <a href="about.html">店舗案内</a>
