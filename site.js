@@ -357,7 +357,7 @@
   ];
   var cats = [
     ["予約関連", [
-      ["予約フォーム", "初めての方はこちらから", RESERVE],
+      ["予約フォーム", "すぐに予約を申し込む", RESERVE],
       ["コンシェルジュ予約", "質問に答えてコース選び", CONCIERGE],
       ["予約状況の確認", "空き状況を見る", "availability.html"],
       ["予約方法・初めての方へ", "流れと注意点", "guide.html"]
@@ -366,10 +366,10 @@
       ["男性コース", "男性向けコース一覧", "men.html"],
       ["女性コース", "女性向けコース一覧", "women.html"],
       ["レッスンコース", "学ぶ・みつめる", "lesson.html"],
-      ["アイテム一覧", "持ち帰るもの", "items.html"]
+      ["アイテム一覧", "サロン専売商品等のご案内", "items.html"]
     ]],
     ["サロン関連", [
-      ["場所・アクセス", "西新宿への行き方", "access.html"],
+      ["場所・アクセス", "サロンへの行き方", "access.html"],
       ["サロンについて", "コンセプトと特徴", "about.html"],
       ["お知らせ", "最新のお知らせ", "news.html"],
       ["つぶやき", "ミニふじくんとむせちゃん", "tsubuyaki.html"]
@@ -379,8 +379,8 @@
       ["占いコンシェルジュ", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"],
       ["セルフラワー", "今の自分を見つめる花", "https://selfeelshinjuku.github.io/selflower-05.5/index.html/"],
       ["ほっとスイッチ", "おやすみ前の時間", "https://selfeelshinjuku.github.io/hot-switch/"],
-      ["ヒーリング音楽", "自然音と癒しの音", "https://selfeelshinjuku.github.io/selfeel-music/"],
-      ["ポピュラー音楽", "4グループの曲と総選挙", "https://selfeelshinjuku.github.io/selfeel-pops/"]
+      ["ヒーリング音楽", "サロンの癒し音楽や自然音", "https://selfeelshinjuku.github.io/selfeel-music/"],
+      ["ポピュラー音楽", "AI音楽を楽しむ", "https://selfeelshinjuku.github.io/selfeel-pops/"]
     ]]
   ];
   var overlay = document.createElement("div");
@@ -390,7 +390,7 @@
     '<button type="button" class="concierge-close" data-concierge-close aria-label="閉じる">&times;</button>' +
     ((link.querySelector('img') ? '<img class="concierge-face" src="' + link.querySelector('img').src + '" alt="ミニふじくん" />' : '') +
     '<p class="concierge-greet">いらっしゃいませ。</p>') +
-    '<p class="concierge-sub">ミニふじくん／コンシェルジュです。<br>今日はどんなご用件ですか？</p>' +
+    '<p class="concierge-sub">コンシェルジュのミニふじくんです♪<br>どのような事をお探しですか？</p>' +
     '<div class="concierge-quick">';
   quick.forEach(function (q) {
     html += '<a class="concierge-q" href="' + q[2] + '"><b>' + q[0] + '</b><span>' + q[1] + '</span></a>';
@@ -404,7 +404,8 @@
     });
     html += '</div>';
   });
-  html += '<p class="concierge-note">タップすると、そのページへ直行します。</p></div>';
+  html += '<a class="concierge-item concierge-inquiry" href="https://ws.formzu.net/sfgen/S63670117/" target="_blank" rel="noopener"><b>その他のお問い合わせ</b><span>お問い合わせフォームへ</span></a>' +
+    '<p class="concierge-note">⇩タップすると、そのページへ直行できます</p></div>';
   overlay.innerHTML = html;
   document.body.appendChild(overlay);
   var open = function () {
