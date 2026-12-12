@@ -1165,3 +1165,4 @@ footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
 .concierge-item span{display:block;font-size:12px;color:#8a6a52;margin-top:3px}
 .concierge-note{font-size:12px;color:#8a6a52;text-align:center;margin:16px 0 0}
 .concierge-face{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 18%;float:left;margin:0 14px 8px 0;border:2px solid #ecd9bd}
+.concierge-inquiry{margin-top:14px;background:#fff;border:1px solid #ecd9bd;border-radius:15px;padding:14px 16px}
