@@ -337,3 +337,98 @@
     });
   }
 })();
+
+/* コンシェルジュ案内シート（2026-12-12） */
+(function () {
+  var bar = document.querySelector(".mobile-bar");
+  if (!bar) return;
+  var link = null;
+  bar.querySelectorAll("a").forEach(function (a) {
+    if ((a.textContent || "").indexOf("コンシェルジュ") !== -1) link = a;
+  });
+  if (!link) return;
+  var RESERVE = "https://selfeelshinjuku.github.io/yoyaku2/";
+  var CONCIERGE = "https://selfeelshinjuku.github.io/concierge-sp7/";
+  var quick = [
+    ["予約状況", "空きを確認する", "availability.html"],
+    ["予約フォーム", "そのまま申し込む", RESERVE],
+    ["占い", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"],
+    ["ヒーリング音楽", "ほっとする音の部屋", "https://selfeelshinjuku.github.io/selfeel-music/"]
+  ];
+  var cats = [
+    ["予約関連", [
+      ["予約フォーム", "初めての方はこちらから", RESERVE],
+      ["コンシェルジュ予約", "質問に答えてコース選び", CONCIERGE],
+      ["予約状況の確認", "空き状況を見る", "availability.html"],
+      ["予約方法・初めての方へ", "流れと注意点", "guide.html"]
+    ]],
+    ["コース関連", [
+      ["男性コース", "男性向けコース一覧", "men.html"],
+      ["女性コース", "女性向けコース一覧", "women.html"],
+      ["レッスンコース", "学ぶ・みつめる", "lesson.html"],
+      ["アイテム一覧", "持ち帰るもの", "items.html"]
+    ]],
+    ["サロン関連", [
+      ["場所・アクセス", "西新宿への行き方", "access.html"],
+      ["サロンについて", "コンセプトと特徴", "about.html"],
+      ["お知らせ", "最新のお知らせ", "news.html"],
+      ["つぶやき", "ミニふじくんとむせちゃん", "tsubuyaki.html"]
+    ]],
+    ["コンテンツ", [
+      ["SIDE-U", "いつも、あなたの横に", "https://selfeelshinjuku.github.io/side-u/"],
+      ["占いコンシェルジュ", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"],
+      ["セルフラワー", "今の自分を見つめる花", "https://selfeelshinjuku.github.io/selflower-05.5/index.html/"],
+      ["ほっとスイッチ", "おやすみ前の時間", "https://selfeelshinjuku.github.io/hot-switch/"],
+      ["ヒーリング音楽", "自然音と癒しの音", "https://selfeelshinjuku.github.io/selfeel-music/"],
+      ["ポピュラー音楽", "4グループの曲と総選挙", "https://selfeelshinjuku.github.io/selfeel-pops/"]
+    ]]
+  ];
+  var overlay = document.createElement("div");
+  overlay.className = "concierge-overlay";
+  var html = '<div class="concierge-backdrop" data-concierge-close></div>' +
+    '<div class="concierge-sheet" role="dialog" aria-modal="true" aria-label="コンシェルジュ案内">' +
+    '<button type="button" class="concierge-close" data-concierge-close aria-label="閉じる">&times;</button>' +
+    ((link.querySelector('img') ? '<img class="concierge-face" src="' + link.querySelector('img').src + '" alt="ミニふじくん" />' : '') +
+    '<p class="concierge-greet">いらっしゃいませ。</p>') +
+    '<p class="concierge-sub">ミニふじくん／コンシェルジュです。<br>今日はどんなご用件ですか？</p>' +
+    '<div class="concierge-quick">';
+  quick.forEach(function (q) {
+    html += '<a class="concierge-q" href="' + q[2] + '"><b>' + q[0] + '</b><span>' + q[1] + '</span></a>';
+  });
+  html += '</div>';
+  cats.forEach(function (c, i) {
+    html += '<button type="button" class="concierge-cat" data-cat="' + i + '">' + c[0] + '<span>＋</span></button>' +
+      '<div class="concierge-items" data-items="' + i + '">';
+    c[1].forEach(function (it) {
+      html += '<a class="concierge-item" href="' + it[2] + '"><b>' + it[0] + '</b><span>' + it[1] + '</span></a>';
+    });
+    html += '</div>';
+  });
+  html += '<p class="concierge-note">タップすると、そのページへ直行します。</p></div>';
+  overlay.innerHTML = html;
+  document.body.appendChild(overlay);
+  var open = function () {
+    overlay.classList.add("open");
+    document.documentElement.classList.add("concierge-lock");
+  };
+  var close = function () {
+    overlay.classList.remove("open");
+    document.documentElement.classList.remove("concierge-lock");
+  };
+  link.addEventListener("click", function (e) {
+    e.preventDefault();
+    open();
+  });
+  overlay.addEventListener("click", function (e) {
+    if (e.target.closest("[data-concierge-close]")) { close(); return; }
+    var cat = e.target.closest(".concierge-cat");
+    if (cat) {
+      var box = overlay.querySelector('[data-items="' + cat.dataset.cat + '"]');
+      var opened = box.classList.toggle("open");
+      cat.querySelector("span").textContent = opened ? "－" : "＋";
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overlay.classList.contains("open")) close();
+  });
+})();
