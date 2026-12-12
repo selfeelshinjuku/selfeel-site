@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>コンシェルジュ案内｜セルフィール新宿</title>
+<meta name="description" content="コンシェルジュのミニふじくんが、セルフィール新宿の予約・コース・コンテンツをご案内します。" />
+<style>
+body{margin:0;background:#2b1a12;font-family:"Zen Kaku Gothic New",sans-serif}
+
+/* コンシェルジュ案内シート（2026-12-12） */
+.concierge-lock{overflow:hidden}
+.concierge-overlay{position:fixed;inset:0;z-index:1200;visibility:hidden}
+.concierge-overlay.open{visibility:visible}
+.concierge-backdrop{position:absolute;inset:0;background:rgba(30,16,8,.55);opacity:0;transition:opacity .25s}
+.concierge-overlay.open .concierge-backdrop{opacity:1}
+.concierge-sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:#fff8ec;color:#3a2415;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;max-width:560px;margin:0 auto}
+.concierge-overlay.open .concierge-sheet{transform:none}
+.concierge-close{float:right;border:0;background:#f0ddc4;color:#3a2415;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.concierge-greet{font-size:19px;font-weight:700;margin:2px 0 6px}
+.concierge-sub{color:#7a5a44;font-size:14px;line-height:1.7;margin:0 0 16px}
+.concierge-quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.concierge-q{background:#fff;border:1px solid #ecd9bd;border-radius:15px;padding:13px;text-decoration:none;color:#3a2415}
+.concierge-q b{display:block;font-size:16px;margin-bottom:3px}
+.concierge-q span{font-size:12px;color:#8a6a52}
+.concierge-cat{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f7e8d2;border:0;border-radius:15px;padding:15px 16px;font-size:16px;font-weight:700;color:#3a2415;margin-top:9px;cursor:pointer}
+.concierge-items{display:none;padding:4px 2px}
+.concierge-items.open{display:block}
+.concierge-item{display:block;text-decoration:none;color:#3a2415;border-bottom:1px solid #eee0cb;padding:12px 8px}
+.concierge-item b{font-size:15px}
+.concierge-item span{display:block;font-size:12px;color:#8a6a52;margin-top:3px}
+.concierge-note{font-size:12px;color:#8a6a52;text-align:center;margin:16px 0 0}
+.concierge-face{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 18%;float:left;margin:0 14px 8px 0;border:2px solid #ecd9bd}
+.concierge-inquiry{margin-top:14px;background:#fff;border:1px solid #ecd9bd;border-radius:15px;padding:14px 16px}
+
+.concierge-overlay{visibility:visible}
+.concierge-backdrop{opacity:1}
+.concierge-sheet{transform:none;max-height:100dvh;border-radius:0}
+.concierge-close{display:none}
+</style>
+</head>
+<body>
+<nav class="mobile-bar" style="display:none"><a href="#"><img src="https://drive.google.com/thumbnail?id=1fXO7VgvY_e2V-NlGqqZzpPXtLsj0XgiO&sz=w400" alt="" /><span>コンシェルジュ</span></a></nav>
+<script>
+
+/* コンシェルジュ案内シート（2026-12-12） */
+(function () {
+  var bar = document.querySelector(".mobile-bar");
+  if (!bar) return;
+  var link = null;
+  bar.querySelectorAll("a").forEach(function (a) {
+    if ((a.textContent || "").indexOf("コンシェルジュ") !== -1) link = a;
+  });
+  if (!link) return;
+  var RESERVE = "https://selfeelshinjuku.github.io/yoyaku2/";
+  var CONCIERGE = "https://selfeelshinjuku.github.io/concierge-sp7/";
+  var quick = [
+    ["予約状況", "空きを確認する", "availability.html"],
+    ["予約フォーム", "そのまま申し込む", RESERVE],
+    ["占い", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"],
+    ["ヒーリング音楽", "ほっとする音の部屋", "https://selfeelshinjuku.github.io/selfeel-music/"]
+  ];
+  var cats = [
+    ["予約関連", [
+      ["予約フォーム", "すぐに予約を申し込む", RESERVE],
+      ["コンシェルジュ予約", "質問に答えてコース選び", CONCIERGE],
+      ["予約状況の確認", "空き状況を見る", "availability.html"],
+      ["予約方法・初めての方へ", "流れと注意点", "guide.html"]
+    ]],
+    ["コース関連", [
+      ["男性コース", "男性向けコース一覧", "men.html"],
+      ["女性コース", "女性向けコース一覧", "women.html"],
+      ["レッスンコース", "学ぶ・みつめる", "lesson.html"],
+      ["アイテム一覧", "サロン専売商品等のご案内", "items.html"]
+    ]],
+    ["サロン関連", [
+      ["場所・アクセス", "サロンへの行き方", "access.html"],
+      ["サロンについて", "コンセプトと特徴", "about.html"],
+      ["お知らせ", "最新のお知らせ", "news.html"],
+      ["つぶやき", "ミニふじくんとむせちゃん", "tsubuyaki.html"]
+    ]],
+    ["コンテンツ", [
+      ["SIDE-U", "いつも、あなたの横に", "https://selfeelshinjuku.github.io/side-u/"],
+      ["占いコンシェルジュ", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"],
+      ["セルフラワー", "今の自分を見つめる花", "https://selfeelshinjuku.github.io/selflower-05.5/index.html/"],
+      ["ほっとスイッチ", "おやすみ前の時間", "https://selfeelshinjuku.github.io/hot-switch/"],
+      ["ヒーリング音楽", "サロンの癒し音楽や自然音", "https://selfeelshinjuku.github.io/selfeel-music/"],
+      ["ポピュラー音楽", "AI音楽を楽しむ", "https://selfeelshinjuku.github.io/selfeel-pops/"]
+    ]]
+  ];
+  var overlay = document.createElement("div");
+  overlay.className = "concierge-overlay";
+  var html = '<div class="concierge-backdrop" data-concierge-close></div>' +
+    '<div class="concierge-sheet" role="dialog" aria-modal="true" aria-label="コンシェルジュ案内">' +
+    '<button type="button" class="concierge-close" data-concierge-close aria-label="閉じる">&times;</button>' +
+    ((link.querySelector('img') ? '<img class="concierge-face" src="' + link.querySelector('img').src + '" alt="ミニふじくん" />' : '') +
+    '<p class="concierge-greet">いらっしゃいませ。</p>') +
+    '<p class="concierge-sub">コンシェルジュのミニふじくんです♪<br>どのような事をお探しですか？</p>' +
+    '<div class="concierge-quick">';
+  quick.forEach(function (q) {
+    html += '<a class="concierge-q" href="' + q[2] + '"><b>' + q[0] + '</b><span>' + q[1] + '</span></a>';
+  });
+  html += '</div>';
+  cats.forEach(function (c, i) {
+    html += '<button type="button" class="concierge-cat" data-cat="' + i + '">' + c[0] + '<span>＋</span></button>' +
+      '<div class="concierge-items" data-items="' + i + '">';
+    c[1].forEach(function (it) {
+      html += '<a class="concierge-item" href="' + it[2] + '"><b>' + it[0] + '</b><span>' + it[1] + '</span></a>';
+    });
+    html += '</div>';
+  });
+  html += '<a class="concierge-item concierge-inquiry" href="https://ws.formzu.net/sfgen/S63670117/" target="_blank" rel="noopener"><b>その他のお問い合わせ</b><span>お問い合わせフォームへ</span></a>' +
+    '<p class="concierge-note">⇩タップすると、そのページへ直行できます</p></div>';
+  overlay.innerHTML = html;
+  document.body.appendChild(overlay);
+  var open = function () {
+    overlay.classList.add("open");
+    document.documentElement.classList.add("concierge-lock");
+  };
+  var close = function () {
+    overlay.classList.remove("open");
+    document.documentElement.classList.remove("concierge-lock");
+  };
+  link.addEventListener("click", function (e) {
+    e.preventDefault();
+    open();
+  });
+  overlay.addEventListener("click", function (e) {
+    if (e.target.closest("[data-concierge-close]")) { close(); return; }
+    var cat = e.target.closest(".concierge-cat");
+    if (cat) {
+      var box = overlay.querySelector('[data-items="' + cat.dataset.cat + '"]');
+      var opened = box.classList.toggle("open");
+      cat.querySelector("span").textContent = opened ? "－" : "＋";
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overlay.classList.contains("open")) close();
+  });
+})();
+
+document.querySelector(".mobile-bar a").click();
+</script>
+</body>
+</html>
