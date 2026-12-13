@@ -870,6 +870,7 @@ p.body-text{margin:0 0 26px;line-height:2.15}
 /* =========================================================
    予約状況ページ＋オーバーレイ（2026-12-07 追加）
    ========================================================= */
+.avail-note{color:#8a6a4a;font-size:14px;margin:0 0 10px}
 .avail-frame{display:block;width:100%;height:min(74vh,680px);min-height:420px;border:1px solid var(--line-soft);border-radius:12px;background:#fff}
 .avail-book-btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;border-radius:999px;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.06em;padding:10px 16px;text-align:center}
 .avail-book-btn:hover{background:var(--terra-deep)}
@@ -1148,7 +1149,7 @@ footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
 .concierge-overlay.open{visibility:visible}
 .concierge-backdrop{position:absolute;inset:0;background:rgba(30,16,8,.55);opacity:0;transition:opacity .25s}
 .concierge-overlay.open .concierge-backdrop{opacity:1}
-.concierge-sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:#fff8ec;color:#3a2415;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;max-width:560px;margin:0 auto}
+.concierge-sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:#f3e3cb;color:#3a2415;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s;max-width:560px;margin:0 auto}
 .concierge-overlay.open .concierge-sheet{transform:none}
 .concierge-close{float:right;border:0;background:#f0ddc4;color:#3a2415;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
 .concierge-greet{font-size:19px;font-weight:700;margin:2px 0 6px}
