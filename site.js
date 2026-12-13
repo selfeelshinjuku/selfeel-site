@@ -18,7 +18,7 @@
     if (!v) return null;
     if (/^https?:\/\//.test(v)) return v;
     if (/^[A-Za-z0-9_-]{10,}$/.test(v)) {
-      return "https://drive.google.com/thumbnail?id=" + v + "&sz=w" + (w || 1200);
+      return "https://drive.google.com/thumbnail?id=" + v + "&sz=w" + (w || 800);
     }
     return null;
   }
@@ -78,12 +78,16 @@
      1) ライブJSON（予約マスター）に img があれば最優先
      2) なければ同梱 images.json の対応表
      どちらも取れなければ、HTMLに書かれた初期表示のまま */
+  var localImagesPromise = null;
   function applyImages(live) {
     var targets = document.querySelectorAll("[data-img-course],[data-img-option],[data-img-common]");
     if (!targets.length) return;
-    fetch("images.json", { cache: "no-cache" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; })
+    if (!localImagesPromise) {
+      localImagesPromise = fetch("images.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    localImagesPromise
       .then(function (local) {
         targets.forEach(function (el) {
           var url = null;
@@ -176,16 +180,53 @@
     });
   }
 
-  var liveData = null;
+  /* ライブJSON取得（2026-12-13 表示速度対策）
+     GAS取得は数秒かかるため、前回の結果をブラウザに一時保存しておき、
+     次回はまず保存分で即表示して、裏で最新を取り直して差し替える。
+     保存分が古すぎる（7日超）・無い・壊れている場合は従来通り取得のみ。
+     取得に失敗したときは保存分の表示をそのまま残す（無ければ同梱表示）。 */
+  var LIVE_CACHE_KEY = "selfeel-live-v1";
+  var LIVE_CACHE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+  function readLiveCache() {
+    try {
+      var raw = window.localStorage.getItem(LIVE_CACHE_KEY);
+      if (!raw) return null;
+      var saved = JSON.parse(raw);
+      if (!saved || !saved.data || !saved.t) return null;
+      if (Date.now() - saved.t > LIVE_CACHE_MAX_AGE) return null;
+      return saved.data;
+    } catch (e) { return null; }
+  }
+  function saveLiveCache(data) {
+    try {
+      window.localStorage.setItem(LIVE_CACHE_KEY,
+        JSON.stringify({ t: Date.now(), data: data }));
+    } catch (e) { /* 保存できなくても表示には影響しない */ }
+  }
+  var liveData = readLiveCache();
+  if (liveData) { applyImages(liveData); renderNews(liveData); }
   try {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
     fetch(GAS_URL, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (timer) clearTimeout(timer); liveData = j; applyImages(liveData); renderNews(liveData); })
-      .catch(function () { if (timer) clearTimeout(timer); applyImages(null); });
+      .then(function (j) {
+        if (timer) clearTimeout(timer);
+        if (j && (j.news || j.courses)) {
+          saveLiveCache(j);
+          liveData = j;
+          applyImages(liveData);
+          renderNews(liveData);
+        } else if (!liveData) {
+          applyImages(null);
+        }
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        if (!liveData) applyImages(null);
+      });
   } catch (e) {
-    applyImages(null);
+    if (!liveData) applyImages(null);
   }
 
   /* ---------- コース詳細：料金選択・オプション・予約引き継ぎ ---------- */
