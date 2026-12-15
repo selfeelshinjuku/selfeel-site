@@ -1167,3 +1167,29 @@ footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
 .concierge-note{font-size:12px;color:#8a6a52;text-align:center;margin:16px 0 0}
 .concierge-face{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 18%;float:left;margin:0 14px 8px 0;border:2px solid #ecd9bd}
 .concierge-inquiry{margin-top:14px;background:#fff;border:1px solid #ecd9bd;border-radius:15px;padding:14px 16px}
+
+/* =========================================================
+   SIDE-U 宝探し・訪問スタンプ案内（トップページ #sideu 内）（2026-12-14 追加）
+   施術割引クーポンのアピール。ゆとりのある余白で配置する。
+   ========================================================= */
+.sideu-treasure{margin-top:52px}
+.sideu-treasure-title{margin:0;color:var(--brown);font-weight:800;font-size:19px;line-height:1.8;letter-spacing:.03em}
+.sideu-treasure-lead{margin:18px 0 0;color:var(--muted);font-size:14.5px;line-height:2.1}
+.sideu-treasure-coupon{margin:14px 0 0;color:var(--terra-deep);font-weight:800;font-size:17px;line-height:1.9}
+.sideu-treasure-cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:30px}
+.sideu-treasure-card{
+  flex:1 1 260px;max-width:340px;padding:28px 24px;border-radius:20px;
+  border:1.5px solid var(--line);text-align:center;
+}
+.sideu-treasure-card.gold{background:linear-gradient(160deg,rgba(255,183,3,.18),rgba(255,183,3,.05))}
+.sideu-treasure-card.pink{background:linear-gradient(160deg,rgba(242,96,158,.16),rgba(242,96,158,.04))}
+.sideu-treasure-card h3{margin:0;color:var(--brown);font-weight:800;font-size:16.5px;line-height:1.8}
+.sideu-treasure-card p{margin:16px 0 0;color:var(--muted);font-size:14px;line-height:2.1}
+.sideu-treasure-card .prize{color:var(--terra-deep);font-weight:800}
+.sideu-treasure-btn{
+  display:inline-flex;align-items:center;gap:8px;margin-top:32px;
+  padding:14px 38px;border-radius:999px;background:var(--terra);color:#fff;
+  font-size:15px;font-weight:800;letter-spacing:.04em;line-height:1.5;text-decoration:none;
+  transition:opacity .2s ease;
+}
+.sideu-treasure-btn:hover{opacity:.85}
