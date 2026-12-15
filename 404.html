@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ページが見つかりません｜セルフィール新宿</title>
+<script>
+// 旧サイト(selfeel.net WordPress時代)のURLから新サイトへの転送マップ(38件)
+// GitHub Pagesは存在しないパスでこの404.htmlを返すため、ここで振り分ける。
+var REDIRECTS = {
+    "/about/": "/about.html",
+    "/access/": "/access.html",
+    "/agreement/": "/agreement.html",
+    "/contact/": "/guide.html",
+    "/cookie-policy/": "/cookie.html",
+    "/counseling/": "/#mental",
+    "/diagnosis-men/": "/concierge.html",
+    "/diagnosis-women/": "/concierge.html",
+    "/items/": "/items.html",
+    "/lesson/": "/lesson.html",
+    "/men/": "/",
+    "/menu/kinmakuoil-lympaseitai/": "/c02.html",
+    "/menu/lc/": "/c25.html",
+    "/menu/mdna-skin-for-women/": "/c26.html",
+    "/menu/men-aroma/": "/c01.html",
+    "/menu/men-executive/": "/c09.html",
+    "/menu/men-facial/": "/c27.html",
+    "/menu/men-footcare/": "/c05.html",
+    "/menu/men-mdna/": "/c13.html",
+    "/menu/men-reflexology/": "/c08.html",
+    "/menu/men-relaxset/": "/c06.html",
+    "/menu/men-scrub-limph/": "/c33.html",
+    "/menu/men-seitai/": "/c07.html",
+    "/menu/men-slimming/": "/c34.html",
+    "/menu/men-waxing/": "/c10.html",
+    "/menu/mens-boost/": "/c03.html",
+    "/menu/mensmax/": "/c09.html",
+    "/menu/women-aroma-reflexplogy/": "/c21.html",
+    "/menu/women-cinderella-facial/": "/c27.html",
+    "/menu/women-cinderella-set/": "/c24.html",
+    "/menu/women-foot-care/": "/c22.html",
+    "/menu/women-relax-seitai/": "/c20.html",
+    "/menu/women-relaxset/": "/c19.html",
+    "/menus-men/": "/men.html",
+    "/menus-women/": "/women.html",
+    "/privacy/": "/privacy.html",
+    "/tokutei/": "/tokutei.html",
+    "/women/": "/"
+};
+(function () {
+  var path = location.pathname;
+  // github.ioプレビュー(/selfeel-site/配下)でも動くよう接頭辞を除去
+  path = path.replace(/^\/selfeel-site(?=\/)/, "");
+  if (path.slice(-1) !== "/") path += "/";
+  var target = REDIRECTS[path];
+  if (target) {
+    // プレビュー時は同じ配下へ、本番(selfeel.net)ではルートへ
+    var prefix = location.pathname.indexOf("/selfeel-site/") === 0 ? "/selfeel-site" : "";
+    location.replace(prefix + target);
+  }
+})();
+</script>
+<style>
+  body { margin:0; font-family:"Hiragino Mincho ProN","Yu Mincho",serif; background:#faf3e7; color:#4a3428; }
+  main { max-width:560px; margin:0 auto; padding:72px 24px; text-align:center; line-height:2; }
+  h1 { font-size:22px; font-weight:normal; letter-spacing:.08em; }
+  a.btn { display:inline-block; margin-top:24px; padding:12px 36px; background:#d96c2c; color:#fff; text-decoration:none; border-radius:999px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>お探しのページが見つかりませんでした</h1>
+  <p>ホームページのリニューアルに伴い、<br>ページの場所が変わったかもしれません。</p>
+  <p>お手数ですが、トップページから<br>お探しください。</p>
+  <a class="btn" href="/">トップページへ</a>
+</main>
+</body>
+</html>
