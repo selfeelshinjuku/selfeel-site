@@ -207,7 +207,7 @@
   if (liveData) { applyImages(liveData); renderNews(liveData); }
   try {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     fetch(GAS_URL, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
@@ -432,6 +432,7 @@
     ((link.querySelector('img') ? '<img class="concierge-face" src="' + link.querySelector('img').src + '" alt="ミニふじくん" />' : '') +
     '<p class="concierge-greet">いらっしゃいませ。</p>') +
     '<p class="concierge-sub">コンシェルジュのミニふじくんです♪<br>どのような事をお探しですか？</p>' +
+    '<p class="concierge-note">⇩タップすると、そのページへ直行できます</p>' +
     '<div class="concierge-quick">';
   quick.forEach(function (q) {
     html += '<a class="concierge-q" href="' + q[2] + '"><b>' + q[0] + '</b><span>' + q[1] + '</span></a>';
@@ -446,7 +447,7 @@
     html += '</div>';
   });
   html += '<a class="concierge-item concierge-inquiry" href="https://ws.formzu.net/sfgen/S63670117/" target="_blank" rel="noopener"><b>その他のお問い合わせ</b><span>お問い合わせフォームへ</span></a>' +
-    '<p class="concierge-note">⇩タップすると、そのページへ直行できます</p></div>';
+    '</div>';
   overlay.innerHTML = html;
   document.body.appendChild(overlay);
   var open = function () {
