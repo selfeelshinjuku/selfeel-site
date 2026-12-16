@@ -1193,3 +1193,29 @@ footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
   transition:opacity .2s ease;
 }
 .sideu-treasure-btn:hover{opacity:.85}
+
+/* 本文フォント拡大 2026-12-15 */
+body{font-size:17px;line-height:2.0}
+p,li,td,th{font-size:1em}
+.news-item p{font-size:15px}
+.concept-copy p,.hero p.lead{font-size:16.5px}
+.sec-head-lg p{font-size:16px}
+.points span{font-size:14.5px}
+
+/* スマホ右端切れ防止 2026-12-15
+   お知らせカードと「お知らせ一覧を見る」が右端で切れる件。
+   グリッドの子が中身（長いURL等）の最小幅で広がらないようにし、
+   カード・リンクを画面幅内に収める。 */
+html,body{max-width:100%;overflow-x:clip}
+.news-grid,.news-grid>*,.news-list{min-width:0;max-width:100%}
+.news-item,.news-card{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.news-body,.news-body p,.news-lines li{overflow-wrap:anywhere;word-break:break-word}
+.news-body a,.news-item a{overflow-wrap:anywhere}
+.news-more{max-width:100%;padding-right:2px}
+.news-more a{display:inline-block;max-width:100%}
+img,iframe,video,table{max-width:100%}
+@media (max-width:640px){
+  .news-item{padding:24px 18px}
+  .news-full .news-item{padding:26px 18px}
+  .news-card{padding:26px 18px}
+}
