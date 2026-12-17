@@ -393,8 +393,8 @@
   var quick = [
     ["予約状況", "空きを確認する", "availability.html"],
     ["予約フォーム", "そのまま申し込む", RESERVE],
-    ["占い", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"],
-    ["ヒーリング音楽", "ほっとする音の部屋", "https://selfeelshinjuku.github.io/selfeel-music/"]
+    ["コンシェルジュ<br>予約", "質問に答えてコース選び", CONCIERGE, " concierge-q-main"],
+    ["占い", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"]
   ];
   var cats = [
     ["予約関連", [
@@ -435,7 +435,7 @@
     '<p class="concierge-note">⇩タップすると、そのページへ直行できます</p>' +
     '<div class="concierge-quick">';
   quick.forEach(function (q) {
-    html += '<a class="concierge-q" href="' + q[2] + '"><b>' + q[0] + '</b><span>' + q[1] + '</span></a>';
+    html += '<a class="concierge-q' + (q[3] || '') + '" href="' + q[2] + '"><b>' + q[0] + '</b><span>' + q[1] + '</span></a>';
   });
   html += '</div>';
   cats.forEach(function (c, i) {
