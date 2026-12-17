@@ -23,9 +23,9 @@ body{margin:0;background:#2b1a12;font-family:"Zen Kaku Gothic New",sans-serif}
 .concierge-q{background:#fff;border:1px solid #ecd9bd;border-radius:15px;padding:13px;text-decoration:none;color:#3a2415}
 .concierge-q b{display:block;font-size:16px;margin-bottom:3px}
 .concierge-q span{font-size:12px;color:#8a6a52}
-.concierge-q-main{background:linear-gradient(135deg,#e07b39,#d96c2c);border:2px solid #c25a1e;color:#fff;box-shadow:0 4px 14px rgba(217,108,44,.35)}
-.concierge-q-main b{font-size:20px;line-height:1.35;color:#fff}
-.concierge-q-main span{font-size:13px;color:#ffe9d6}
+.concierge-q-main{background:linear-gradient(135deg,#ffffff,#fff1e2);border:3px solid #d96c2c;color:#3a2415;padding:11px;box-shadow:0 3px 10px rgba(217,108,44,.18)}
+.concierge-q-main b{font-size:20px;line-height:1.35;color:#3a2415}
+.concierge-q-main span{font-size:13px;color:#7a5a44}
 .concierge-cat{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f7e8d2;border:0;border-radius:15px;padding:15px 16px;font-size:16px;font-weight:700;color:#3a2415;margin-top:9px;cursor:pointer}
 .concierge-items{display:none;padding:4px 2px}
 .concierge-items.open{display:block}
@@ -40,6 +40,15 @@ body{margin:0;background:#2b1a12;font-family:"Zen Kaku Gothic New",sans-serif}
 .concierge-backdrop{opacity:1}
 .concierge-sheet{transform:none;max-height:100dvh;border-radius:0;box-sizing:border-box;padding-top:calc(72px + env(safe-area-inset-top))}
 .concierge-close{display:none}
+
+/* コンシェルジュ案内シート：タブレット幅では少し広く（2026-12-17） */
+@media (min-width:768px){
+  .concierge-sheet{max-width:640px;padding-left:26px;padding-right:26px}
+  .concierge-greet{font-size:21px}
+  .concierge-quick{gap:12px}
+  .concierge-q{padding:16px}
+  .concierge-close{width:44px;height:44px}
+}
 </style>
 </head>
 <body>
