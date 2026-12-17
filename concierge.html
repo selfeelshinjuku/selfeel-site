@@ -23,9 +23,12 @@ body{margin:0;background:#2b1a12;font-family:"Zen Kaku Gothic New",sans-serif}
 .concierge-q{background:#fff;border:1px solid #ecd9bd;border-radius:15px;padding:13px;text-decoration:none;color:#3a2415}
 .concierge-q b{display:block;font-size:16px;margin-bottom:3px}
 .concierge-q span{font-size:12px;color:#8a6a52}
-.concierge-q-main{background:linear-gradient(135deg,#ffffff,#fff1e2);border:3px solid #d96c2c;color:#3a2415;padding:11px;box-shadow:0 3px 10px rgba(217,108,44,.18)}
+.concierge-q-main{background:linear-gradient(135deg,#ffffff,#fff1e2);color:#3a2415}
 .concierge-q-main b{font-size:20px;line-height:1.35;color:#3a2415}
 .concierge-q-main span{font-size:13px;color:#7a5a44}
+/* タップ/選択した時だけオレンジ枠（初期表示は枠なし・2026-12-17） */
+.concierge-q{-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s}
+.concierge-q:active,.concierge-q:focus-visible,.concierge-q.is-selected{border-color:#d96c2c;box-shadow:inset 0 0 0 2px #d96c2c;outline:none}
 .concierge-cat{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f7e8d2;border:0;border-radius:15px;padding:15px 16px;font-size:16px;font-weight:700;color:#3a2415;margin-top:9px;cursor:pointer}
 .concierge-items{display:none;padding:4px 2px}
 .concierge-items.open{display:block}
@@ -127,6 +130,7 @@ body{margin:0;background:#2b1a12;font-family:"Zen Kaku Gothic New",sans-serif}
   overlay.innerHTML = html;
   document.body.appendChild(overlay);
   var open = function () {
+    overlay.querySelectorAll(".concierge-q.is-selected").forEach(function (q) { q.classList.remove("is-selected"); });
     overlay.classList.add("open");
     document.documentElement.classList.add("concierge-lock");
   };
@@ -138,7 +142,15 @@ body{margin:0;background:#2b1a12;font-family:"Zen Kaku Gothic New",sans-serif}
     e.preventDefault();
     open();
   });
+  var selectQuick = function (e) {
+    var q = e.target.closest(".concierge-q");
+    if (!q) return;
+    overlay.querySelectorAll(".concierge-q.is-selected").forEach(function (o) { o.classList.remove("is-selected"); });
+    q.classList.add("is-selected");
+  };
+  overlay.addEventListener("pointerdown", selectQuick);
   overlay.addEventListener("click", function (e) {
+    selectQuick(e);
     if (e.target.closest("[data-concierge-close]")) { close(); return; }
     var cat = e.target.closest(".concierge-cat");
     if (cat) {
