@@ -451,6 +451,7 @@
   overlay.innerHTML = html;
   document.body.appendChild(overlay);
   var open = function () {
+    overlay.querySelectorAll(".concierge-q.is-selected").forEach(function (q) { q.classList.remove("is-selected"); });
     overlay.classList.add("open");
     document.documentElement.classList.add("concierge-lock");
   };
@@ -462,7 +463,15 @@
     e.preventDefault();
     open();
   });
+  var selectQuick = function (e) {
+    var q = e.target.closest(".concierge-q");
+    if (!q) return;
+    overlay.querySelectorAll(".concierge-q.is-selected").forEach(function (o) { o.classList.remove("is-selected"); });
+    q.classList.add("is-selected");
+  };
+  overlay.addEventListener("pointerdown", selectQuick);
   overlay.addEventListener("click", function (e) {
+    selectQuick(e);
     if (e.target.closest("[data-concierge-close]")) { close(); return; }
     var cat = e.target.closest(".concierge-cat");
     if (cat) {
