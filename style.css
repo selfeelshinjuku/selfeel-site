@@ -1158,9 +1158,9 @@ footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
 .concierge-q{background:#fff;border:1px solid #ecd9bd;border-radius:15px;padding:13px;text-decoration:none;color:#3a2415}
 .concierge-q b{display:block;font-size:16px;margin-bottom:3px}
 .concierge-q span{font-size:12px;color:#8a6a52}
-.concierge-q-main{background:linear-gradient(135deg,#e07b39,#d96c2c);border:2px solid #c25a1e;color:#fff;box-shadow:0 4px 14px rgba(217,108,44,.35)}
-.concierge-q-main b{font-size:20px;line-height:1.35;color:#fff}
-.concierge-q-main span{font-size:13px;color:#ffe9d6}
+.concierge-q-main{background:linear-gradient(135deg,#ffffff,#fff1e2);border:3px solid #d96c2c;color:#3a2415;padding:11px;box-shadow:0 3px 10px rgba(217,108,44,.18)}
+.concierge-q-main b{font-size:20px;line-height:1.35;color:#3a2415}
+.concierge-q-main span{font-size:13px;color:#7a5a44}
 .concierge-cat{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f7e8d2;border:0;border-radius:15px;padding:15px 16px;font-size:16px;font-weight:700;color:#3a2415;margin-top:9px;cursor:pointer}
 .concierge-items{display:none;padding:4px 2px}
 .concierge-items.open{display:block}
@@ -1221,4 +1221,54 @@ img,iframe,video,table{max-width:100%}
   .news-item{padding:24px 18px}
   .news-full .news-item{padding:26px 18px}
   .news-card{padding:26px 18px}
+}
+
+/* タブレットでも下部固定バーを表示（2026-12-17）
+   下部バーは幅820px以下でのみ表示していたため、iPad横向き
+   （幅1024〜1366px）では出なかった。タッチ操作の端末
+   （any-pointer:coarse。トラックパッド接続時も含む）で
+   幅1400pxまで表示する。タッチ非対応のパソコンには出ない。
+   タイルが横に伸びすぎないよう幅を抑えて中央寄せし、
+   バーと重なるボタン・フッターの余白も合わせて上げる。 */
+@media (min-width:821px) and (max-width:1400px) and (any-pointer:coarse){
+  .mobile-bar{display:flex;justify-content:center;padding-left:16px;padding-right:16px}
+  .mobile-bar a{flex:0 1 240px;height:88px}
+  .mobile-bar a .bar-label{font-size:14px;padding-bottom:9px}
+  body.sub{padding-bottom:122px}
+  footer.site-foot{padding-bottom:132px}
+  .to-top{right:18px;bottom:calc(122px + env(safe-area-inset-bottom))}
+  .float-status{left:18px;bottom:calc(122px + env(safe-area-inset-bottom))}
+}
+
+/* タブレット表示の微調整（2026-12-17 点検）
+   ・iPad Pro 11縦（834px）は820pxの切替より少し広く、お知らせ／
+     店舗情報が2列のまま窮屈だったため、900px以下は1列にする
+   ・レッスン／アイテムのカード写真が縦向きで高くなりすぎるため
+     641〜900pxでは16:9に抑える
+   ・コース一覧は横向き1024pxで2列・幅広カードになっていたため、
+     1024px以上は最小幅を下げて3列に収める
+   ・ヒーローの縦書きは縦向きタブレットで本文と近づくため900px以下で隠す
+   ・パンくず／フッターのリンクは指で押しやすいよう余白を足す */
+@media (max-width:900px){
+  .news-grid{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .hero .v-text{display:none}
+}
+@media (min-width:641px) and (max-width:900px){
+  .more-card img{aspect-ratio:16/9}
+}
+@media (min-width:1024px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .opt-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+}
+.crumbs a{padding:6px 2px}
+footer.sub-foot nav a{padding:4px 2px}
+
+/* コンシェルジュ案内シート：タブレット幅では少し広く（2026-12-17） */
+@media (min-width:768px){
+  .concierge-sheet{max-width:640px;padding-left:26px;padding-right:26px}
+  .concierge-greet{font-size:21px}
+  .concierge-quick{gap:12px}
+  .concierge-q{padding:16px}
+  .concierge-close{width:44px;height:44px}
 }
