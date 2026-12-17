@@ -195,7 +195,7 @@
 </header>
 
 <div class="hero">
-  <img class="bg" src="https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1200" alt="キャンドルの灯りに包まれた、静かな施術室" data-img-common="hero" />
+  <img class="bg" src="https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1200" srcset="https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w800 800w, https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1200 1200w, https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1600 1600w, https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w2000 2000w" sizes="100vw" fetchpriority="high" alt="キャンドルの灯りに包まれた、静かな施術室" data-img-common="hero" />
   <div class="v-text">西新宿の隠れ家サロン</div>
   <div class="hero-inner">
     <div class="wrap">
@@ -531,6 +531,70 @@
   </div>
 </section>
 
+
+<!-- ===== 今日のselfeelガチャ ===== -->
+<section class="gacha-sec" id="selfeel-gacha" aria-label="今日のselfeelガチャ">
+<style>
+.gacha-sec{padding:28px 16px;text-align:center}
+.gacha-card{max-width:520px;margin:0 auto;background:#fffaf3;border:1px solid #ecd9bd;border-radius:24px;padding:28px 20px;box-shadow:0 8px 24px rgba(90,50,20,.08);color:#3a2415}
+.gacha-card h2{margin:0 0 8px;font-size:24px;letter-spacing:.04em}
+.gacha-lead{margin:0 0 18px;line-height:1.9;color:#7a5a44}
+.gacha-btn{display:inline-block;border:0;cursor:pointer;background:#d96c2c;color:#fff;font-size:18px;font-weight:700;padding:16px 34px;border-radius:999px;box-shadow:0 6px 16px rgba(217,108,44,.35)}
+.gacha-btn:active{transform:scale(.97)}
+.gacha-result{margin-top:20px}
+.gacha-result img{width:min(300px,80vw);aspect-ratio:1;object-fit:cover;border-radius:18px;box-shadow:0 10px 24px rgba(90,50,20,.18)}
+.gacha-group{margin:14px 0 2px;font-size:20px;font-weight:700}
+.gacha-title{margin:0 0 14px;color:#7a5a44}
+.gacha-result audio{width:min(360px,90%)}
+.gacha-note{margin:14px 0 0;font-size:13px;color:#9a7a5f;line-height:1.8}
+.gacha-spin{animation:gachaPop .6s ease}
+@keyframes gachaPop{0%{transform:scale(.6) rotate(-4deg);opacity:0}60%{transform:scale(1.05) rotate(2deg)}100%{transform:scale(1);opacity:1}}
+</style>
+<div class="gacha-card">
+<h2>🎁 今日のselfeelガチャ</h2>
+<p class="gacha-lead">4グループが歌う、selfeelのテーマ曲。<br>1日1回、どのグループが出るかはお楽しみです。</p>
+<button type="button" class="gacha-btn" id="gacha-draw">ガチャを引く</button>
+<div class="gacha-result" id="gacha-result" hidden>
+<img id="gacha-img" alt="当たった曲のジャケット">
+<p class="gacha-group" id="gacha-group"></p>
+<p class="gacha-title" id="gacha-title"></p>
+<audio id="gacha-audio" controls preload="none"></audio>
+<p class="gacha-note" id="gacha-note"></p>
+</div>
+</div>
+<script>
+(function(){
+var BASE="https://selfeelshinjuku.github.io/selfeel-pops/";
+var TRACKS=[
+ {g:"SF STELLAR MIRAGE",t:"GLASS HORIZON",a:"gacha-sf.m4a",j:"gacha-sf.jpg"},
+ {g:"JACK the earth",t:"Root and Ritual",a:"gacha-jack.m4a",j:"gacha-jack.jpg"},
+ {g:"PRISPOP",t:"MAXIMUM JOY JOY",a:"gacha-prispop.m4a",j:"gacha-prispop.jpg"},
+ {g:"Nostalfee",t:"SELFEEL",a:"gacha-nostalfee.m4a",j:"gacha-nostalfee.jpg"}];
+var KEY="selfeel-gacha-v1";
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function show(i,drawn){
+ var tr=TRACKS[i],r=document.getElementById("gacha-result");
+ document.getElementById("gacha-img").src=BASE+tr.j;
+ document.getElementById("gacha-group").textContent=tr.g;
+ document.getElementById("gacha-title").textContent="「"+tr.t+"」";
+ var au=document.getElementById("gacha-audio");au.src=BASE+tr.a;
+ document.getElementById("gacha-note").textContent=drawn?"今日の1曲です。明日また引けますよ♪":"今日はこの曲です。明日また引けますよ♪";
+ r.hidden=false;r.classList.remove("gacha-spin");void r.offsetWidth;r.classList.add("gacha-spin");
+ document.getElementById("gacha-draw").textContent="今日の曲を聴く";
+}
+var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
+if(saved&&saved.date===today()&&TRACKS[saved.idx]){show(saved.idx,false);}
+document.getElementById("gacha-draw").addEventListener("click",function(){
+ var s=null;try{s=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
+ if(s&&s.date===today()&&TRACKS[s.idx]){show(s.idx,false);document.getElementById("gacha-audio").play();return;}
+ var idx=Math.floor(Math.random()*TRACKS.length);
+ try{localStorage.setItem(KEY,JSON.stringify({date:today(),idx:idx}));}catch(e){}
+ show(idx,true);document.getElementById("gacha-audio").play();
+});
+})();
+</script>
+</section>
+
 <section class="page-sec" id="tsubuyaki">
   <div class="wrap">
     <div class="sec-head-lg reveal">
@@ -735,6 +799,6 @@
 </nav>
 
 <script src="tsubuyaki.js?v=20261209-1"></script>
-<script src="site.js?v=20261213"></script>
+<script src="site.js?v=20261217b"></script>
 </body>
 </html>
