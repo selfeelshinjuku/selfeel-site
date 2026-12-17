@@ -23,6 +23,24 @@
     return null;
   }
 
+  /* タブレット/Retina向け: 表示幅に応じて大きい画像を選べるようsrcsetを付ける。
+     小さいサムネイル(表示幅200px未満)は対象外で、通信量を増やさない。 */
+  function setResponsive(el, id) {
+    if (!id || !/^[A-Za-z0-9_-]{10,}$/.test(id)) return;
+    var w = el.clientWidth || 0;
+    if (w && w < 200) return;
+    var base = "https://drive.google.com/thumbnail?id=" + id + "&sz=w";
+    el.setAttribute("srcset", base + "800 800w, " + base + "1200 1200w, " + base + "1600 1600w, " + base + "2000 2000w");
+    el.setAttribute("sizes", w ? Math.ceil(w) + "px" : "(max-width: 1024px) 100vw, 1140px");
+  }
+  function enhanceStaticImages() {
+    document.querySelectorAll('img[src*="drive.google.com/thumbnail"]').forEach(function (el) {
+      if (el.hasAttribute("srcset")) return;
+      var m = (el.getAttribute("src") || "").match(/[?&]id=([A-Za-z0-9_-]+)/);
+      if (m) setResponsive(el, m[1]);
+    });
+  }
+
   /* ---------- ページトップへ戻る ---------- */
   var toTop = document.getElementById("toTop");
   if (toTop) {
@@ -91,6 +109,7 @@
       .then(function (local) {
         targets.forEach(function (el) {
           var url = null;
+          var imgId = null;
           var ck = el.getAttribute("data-img-course");
           var ok = el.getAttribute("data-img-option");
           var mk = el.getAttribute("data-img-common");
@@ -99,12 +118,12 @@
             for (var i = 0; i < live.courses.length; i++) {
               if (live.courses[i].id === ck) { c = live.courses[i]; break; }
             }
-            if (c && c.img) url = driveThumb(c.img, 1200);
+            if (c && c.img) { url = driveThumb(c.img, 1200); imgId = c.img; }
           }
           if (!url && live && ok && live.options) {
             for (var j = 0; j < live.options.length; j++) {
               if (live.options[j].id === ok && live.options[j].img) {
-                url = driveThumb(live.options[j].img, 1200);
+                url = driveThumb(live.options[j].img, 1200); imgId = live.options[j].img;
                 break;
               }
             }
@@ -114,12 +133,15 @@
             if (ck && local.courses) id = local.courses[ck];
             if (!id && ok && local.options) id = local.options[ok];
             if (!id && mk && local.common) id = local.common[mk];
-            if (id) url = driveThumb(id, 1200);
+            if (id) { url = driveThumb(id, 1200); imgId = id; }
           }
           if (url && el.getAttribute("src") !== url) el.setAttribute("src", url);
+          if (imgId) setResponsive(el, String(imgId).trim());
         });
       });
   }
+  enhanceStaticImages();
+
   /* ---------- お知らせ（スプレッドシート連動） ----------
      ライブJSONに news があれば、[data-news-live] の中身を差し替える。
      取れない・空のときは、HTMLに書かれた同梱表示のまま（フォールバック）。
@@ -393,7 +415,7 @@
   var quick = [
     ["予約状況", "空きを確認する", "availability.html"],
     ["予約フォーム", "そのまま申し込む", RESERVE],
-    ["コンシェルジュ<br>予約", "質問に答えてコース選び", CONCIERGE, " concierge-q-main"],
+    ["コンシェルジュ<br>予約", "質問に答えてコース選び", CONCIERGE],
     ["占い", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"]
   ];
   var cats = [
