@@ -23,9 +23,6 @@ body{margin:0;background:#2b1a12;font-family:"Zen Kaku Gothic New",sans-serif}
 .concierge-q{background:#fff;border:1px solid #ecd9bd;border-radius:15px;padding:13px;text-decoration:none;color:#3a2415}
 .concierge-q b{display:block;font-size:16px;margin-bottom:3px}
 .concierge-q span{font-size:12px;color:#8a6a52}
-.concierge-q-main{background:linear-gradient(135deg,#ffffff,#fff1e2);color:#3a2415}
-.concierge-q-main b{font-size:20px;line-height:1.35;color:#3a2415}
-.concierge-q-main span{font-size:13px;color:#7a5a44}
 /* タップ/選択した時だけオレンジ枠（初期表示は枠なし・2026-12-17） */
 .concierge-q{-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s}
 .concierge-q:active,.concierge-q:focus-visible,.concierge-q.is-selected{border-color:#d96c2c;box-shadow:inset 0 0 0 2px #d96c2c;outline:none}
@@ -72,7 +69,7 @@ body{margin:0;background:#2b1a12;font-family:"Zen Kaku Gothic New",sans-serif}
   var quick = [
     ["予約状況", "空きを確認する", "availability.html"],
     ["予約フォーム", "そのまま申し込む", RESERVE],
-    ["コンシェルジュ<br>予約", "質問に答えてコース選び", CONCIERGE, " concierge-q-main"],
+    ["コンシェルジュ<br>予約", "質問に答えてコース選び", CONCIERGE],
     ["占い", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"]
   ];
   var cats = [
