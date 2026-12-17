@@ -1,6 +1,6 @@
 /* =========================================================
    セルフィール新宿 本番サイト 共通スタイル
-   B案：テラコッタ #d96c2c × 砂色・クリーム・濃茶・明朝体　
+   B案：テラコッタ #d96c2c × 砂色・クリーム・濃茶・明朝体
    ========================================================= */
 :root{
   --cream:#f7ecda;
@@ -1158,6 +1158,9 @@ footer.site-foot .sns-btn:hover{background:rgba(247,240,225,.12)}
 .concierge-q{background:#fff;border:1px solid #ecd9bd;border-radius:15px;padding:13px;text-decoration:none;color:#3a2415}
 .concierge-q b{display:block;font-size:16px;margin-bottom:3px}
 .concierge-q span{font-size:12px;color:#8a6a52}
+.concierge-q-main{background:linear-gradient(135deg,#e07b39,#d96c2c);border:2px solid #c25a1e;color:#fff;box-shadow:0 4px 14px rgba(217,108,44,.35)}
+.concierge-q-main b{font-size:20px;line-height:1.35;color:#fff}
+.concierge-q-main span{font-size:13px;color:#ffe9d6}
 .concierge-cat{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f7e8d2;border:0;border-radius:15px;padding:15px 16px;font-size:16px;font-weight:700;color:#3a2415;margin-top:9px;cursor:pointer}
 .concierge-items{display:none;padding:4px 2px}
 .concierge-items.open{display:block}
