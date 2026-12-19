@@ -202,12 +202,193 @@
     });
   }
 
+
+  /* ---------- 料金（予約マスター連動） ----------
+     ライブJSONの courses / options で、ページ内の料金表示を書き換える。
+     取れないときはHTMLの同梱表示のまま。対象:
+       ・コース一覧カード（.course-card、画像の data-img-course で特定）
+       ・トップのおすすめカード（.rec-card、詳細リンクで特定）
+       ・コース詳細の料金ボタン（.price-btn、ファイル名 cXX.html で特定）
+       ・オプション（.opt-btn / .opt-card）
+     初回価格はマスターにあれば表示、無ければ表示を消す。 */
+  function fmtYen(n) { return Number(n || 0).toLocaleString("ja-JP"); }
+  function fmtMins(mins) {
+    mins = Number(mins || 0);
+    if (mins < 60) return mins + "分";
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return m === 0 ? h + "時間" : h + "時間" + m + "分";
+  }
+  function setFirstPrice(container, cls, firstPrice, afterEl) {
+    var el = container.querySelector("." + cls);
+    if (firstPrice && Number(firstPrice) > 0) {
+      if (!el) {
+        el = document.createElement("span");
+        el.className = cls;
+        if (afterEl && afterEl.parentNode === container) {
+          container.insertBefore(el, afterEl.nextSibling);
+        } else {
+          container.appendChild(el);
+        }
+      }
+      el.textContent = "初回 " + fmtYen(firstPrice) + "円";
+    } else if (el) {
+      el.remove();
+    }
+  }
+  function applyPrices(live) {
+    if (!live || !live.courses) return;
+    var byId = {};
+    live.courses.forEach(function (c) { byId[c.id] = c; });
+    var optById = {};
+    (live.options || []).forEach(function (o) { optById[o.id] = o; });
+
+    /* コース一覧カード */
+    document.querySelectorAll(".course-card").forEach(function (card) {
+      var img = card.querySelector("[data-img-course]");
+      var c = img ? byId[img.getAttribute("data-img-course")] : null;
+      if (!c || !c.variants) return;
+      card.querySelectorAll(".prices .row").forEach(function (row, i) {
+        var v = c.variants[i];
+        if (!v) return;
+        var spans = row.querySelectorAll(":scope > span");
+        if (spans[0]) spans[0].textContent = fmtMins(v.time);
+        var yen = row.querySelector(".yen");
+        if (yen) yen.textContent = fmtYen(v.price) + "円";
+        var holder = yen ? yen.parentNode : row;
+        setFirstPrice(holder, "first", v.firstPrice, yen);
+      });
+    });
+
+    /* トップのおすすめカード（表示中の時間に合う variant の料金） */
+    document.querySelectorAll(".rec-card").forEach(function (card) {
+      var link = card.querySelector('a[href^="c"]');
+      var m = link ? /^(c\d\d)\.html/.exec(link.getAttribute("href") || "") : null;
+      var c = m ? byId[m[1].toUpperCase()] : null;
+      if (!c || !c.variants || !c.variants.length) return;
+      var timeEl = card.querySelector(".price-row .time");
+      var priceEl = card.querySelector(".price-row .price");
+      if (!priceEl) return;
+      var label = timeEl ? timeEl.textContent.trim() : "";
+      var v = null;
+      c.variants.forEach(function (x) { if (fmtMins(x.time) === label) v = x; });
+      if (!v) v = c.variants[0];
+      var small = priceEl.querySelector("small");
+      priceEl.textContent = fmtYen(v.price);
+      if (small) priceEl.appendChild(small);
+      else priceEl.insertAdjacentHTML("beforeend", "<small>円</small>");
+    });
+
+    /* コース詳細の料金ボタン */
+    var pm = /\/(c\d\d)\.html/.exec(window.location.pathname);
+    if (pm) {
+      var dc = byId[pm[1].toUpperCase()];
+      if (dc && dc.variants) {
+        document.querySelectorAll(".price-btn").forEach(function (btn) {
+          var v = dc.variants[parseInt(btn.getAttribute("data-vi"), 10) || 0];
+          if (!v) return;
+          var mins = btn.querySelector(".mins");
+          if (mins) mins.textContent = fmtMins(v.time);
+          var yen = btn.querySelector(".yen");
+          if (yen) yen.textContent = fmtYen(v.price) + "円";
+          setFirstPrice(btn, "p-first", v.firstPrice, yen);
+          var tag = btn.querySelector(".rec-tag");
+          if (v.badge) {
+            if (!tag) {
+              tag = document.createElement("span");
+              tag.className = "rec-tag";
+              btn.insertBefore(tag, btn.firstChild);
+            }
+            tag.textContent = v.badge;
+          } else if (tag) {
+            tag.remove();
+          }
+        });
+      }
+    }
+
+    /* オプション（詳細ページの選択ボタン） */
+    document.querySelectorAll(".opt-btn[data-oid]").forEach(function (btn) {
+      var o = optById[btn.getAttribute("data-oid")];
+      if (!o) return;
+      btn.setAttribute("data-price", String(o.price));
+      var pr = btn.querySelector(".o-price");
+      if (pr) pr.textContent = "+" + fmtYen(o.price) + "円";
+    });
+    /* オプション（一覧カード） */
+    document.querySelectorAll(".opt-card").forEach(function (card) {
+      var img = card.querySelector("[data-img-option]");
+      var o = img ? optById[img.getAttribute("data-img-option")] : null;
+      if (!o) return;
+      var pr = card.querySelector(".price");
+      if (pr) {
+        pr.textContent = pr.textContent.replace(/\+[\d,]+円/, "+" + fmtYen(o.price) + "円");
+      }
+    });
+
+    /* 詳細ページの料金計算（pageData）へも反映 */
+    if (window.__applyLivePrices) window.__applyLivePrices(live);
+  }
+
+
+  /* ---------- おすすめコース（予約マスター連動） ----------
+     コースシート「おすすめポイント」に一言が入っているコースを、
+     男性／女性コース一覧の「おすすめコース」欄に並べる。
+     並び順はマスターの表示順（JSONの順）。カードは同じページの
+     カテゴリ欄のカードを複製するので、料金・画像もそのまま追随する。
+     おすすめポイントが空のときはHTMLの同梱表示のまま。 */
+  function applyRecommended(live) {
+    if (!live || !live.courses) return;
+    var gender = /\/men\.html/.test(window.location.pathname) ? "男性"
+      : /\/women\.html/.test(window.location.pathname) ? "女性" : null;
+    if (!gender) return;
+    var heads = document.querySelectorAll(".cat-sec .cat-head h2");
+    var grid = null;
+    heads.forEach(function (h) {
+      if (!grid && h.textContent.trim() === "おすすめコース") {
+        var sec = h.closest(".cat-sec");
+        if (sec) grid = sec.querySelector(".grid");
+      }
+    });
+    if (!grid) return;
+    var recs = live.courses.filter(function (c) {
+      return c.gender === gender && c.point && String(c.point).trim();
+    });
+    if (!recs.length) return;
+    var cards = [];
+    recs.forEach(function (c) {
+      var src = null;
+      document.querySelectorAll(".course-card").forEach(function (card) {
+        if (src || grid.contains(card)) return;
+        var img = card.querySelector("[data-img-course]");
+        if (img && img.getAttribute("data-img-course") === c.id) src = card;
+      });
+      if (!src) return;
+      var clone = src.cloneNode(true);
+      clone.classList.add("rec");
+      var badge = clone.querySelector(".badge");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "badge";
+        var photo = clone.querySelector(".photo");
+        if (photo && photo.nextSibling) clone.insertBefore(badge, photo.nextSibling);
+        else clone.insertBefore(badge, clone.firstChild);
+      }
+      badge.textContent = "おすすめ";
+      var catchEl = clone.querySelector(".catch");
+      if (catchEl) catchEl.textContent = String(c.point).trim();
+      cards.push(clone);
+    });
+    if (!cards.length) return;
+    grid.innerHTML = "";
+    cards.forEach(function (card) { grid.appendChild(card); });
+  }
+
   /* ライブJSON取得（2026-12-13 表示速度対策）
      GAS取得は数秒かかるため、前回の結果をブラウザに一時保存しておき、
      次回はまず保存分で即表示して、裏で最新を取り直して差し替える。
      保存分が古すぎる（7日超）・無い・壊れている場合は従来通り取得のみ。
      取得に失敗したときは保存分の表示をそのまま残す（無ければ同梱表示）。 */
-  var LIVE_CACHE_KEY = "selfeel-live-v1";
+  var LIVE_CACHE_KEY = "selfeel-live-v2";
   var LIVE_CACHE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
   function readLiveCache() {
     try {
@@ -226,7 +407,7 @@
     } catch (e) { /* 保存できなくても表示には影響しない */ }
   }
   var liveData = readLiveCache();
-  if (liveData) { applyImages(liveData); renderNews(liveData); }
+  if (liveData) { applyImages(liveData); renderNews(liveData); applyPrices(liveData); applyRecommended(liveData); }
   try {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
@@ -239,6 +420,8 @@
           liveData = j;
           applyImages(liveData);
           renderNews(liveData);
+          applyPrices(liveData);
+          applyRecommended(liveData);
         } else if (!liveData) {
           applyImages(null);
         }
@@ -351,6 +534,26 @@
           render();
         });
       }
+
+      /* ライブJSONの料金を計算用データへ反映（選択中オプションも追随） */
+      window.__applyLivePrices = function (live) {
+        if (!live || !live.courses) return;
+        live.courses.forEach(function (c) {
+          if (c.id !== P.courseId || !c.variants) return;
+          c.variants.forEach(function (v, i) {
+            if (P.variants[i]) {
+              P.variants[i].time = v.time;
+              P.variants[i].price = v.price;
+              P.variants[i].firstPrice = v.firstPrice || 0;
+            }
+          });
+        });
+        (live.options || []).forEach(function (o) {
+          if (selOpts[o.id]) selOpts[o.id].price = o.price;
+        });
+        render();
+      };
+      if (liveData) window.__applyLivePrices(liveData);
       render();
     }
   }
