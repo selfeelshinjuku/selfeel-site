@@ -672,6 +672,7 @@
     html += '</div>';
   });
   html += '<a class="concierge-item concierge-inquiry" href="https://ws.formzu.net/sfgen/S63670117/" target="_blank" rel="noopener"><b>その他のお問い合わせ</b><span>お問い合わせフォームへ</span></a>' +
+    '<a class="concierge-item concierge-inquiry" href="https://line.me/R/ti/p/@qyc6052b" target="_blank" rel="noopener"><b>LINE公式アカウント</b><span>予約後の変更・ご相談はこちらへ</span></a>' +
     '</div>';
   overlay.innerHTML = html;
   document.body.appendChild(overlay);
@@ -709,3 +710,4 @@
     if (e.key === "Escape" && overlay.classList.contains("open")) close();
   });
 })();
+
