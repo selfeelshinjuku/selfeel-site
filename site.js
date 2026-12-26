@@ -638,15 +638,18 @@
       ["場所・アクセス", "サロンへの行き方", "access.html"],
       ["サロンについて", "コンセプトと特徴", "about.html"],
       ["お知らせ", "最新のお知らせ", "news.html"],
-      ["つぶやき", "ミニふじくんとむせちゃん", "tsubuyaki.html"]
+      ["ご感想・サロンから・ご質問", "ラウンジで感想や質問をどうぞ", "https://selfeelshinjuku.github.io/side-u/lounge.html"]
     ]],
     ["コンテンツ", [
       ["SIDE-U", "いつも、あなたの横に", "https://selfeelshinjuku.github.io/side-u/"],
+      ["ご感想・サロンから・ご質問", "ラウンジで感想や質問をどうぞ", "https://selfeelshinjuku.github.io/side-u/lounge.html"],
+      ["スタンプ・宝探し", "SIDE-Uエントランスで受付", "https://selfeelshinjuku.github.io/side-u/#game-guide"],
       ["占いコンシェルジュ", "今日のあなたを占います", "https://selfeelshinjuku.github.io/uranai-10/index.html/"],
-      ["セルフラワー", "今の自分を見つめる花", "https://selfeelshinjuku.github.io/selflower-05.5/index.html/"],
+      ["ライブラリー", "むせちゃんが改装作業中", "https://selfeelshinjuku.github.io/side-u/library.html"],
       ["ほっとスイッチ", "おやすみ前の時間", "https://selfeelshinjuku.github.io/hot-switch/"],
       ["ヒーリング音楽", "サロンの癒し音楽や自然音", "https://selfeelshinjuku.github.io/selfeel-music/"],
-      ["ポピュラー音楽", "AI音楽を楽しむ", "https://selfeelshinjuku.github.io/selfeel-pops/"]
+      ["ポピュラー音楽", "AI音楽を楽しむ", "https://selfeelshinjuku.github.io/selfeel-pops/"],
+      ["セルフラワー", "今の自分を見つめる花", "https://selfeelshinjuku.github.io/selflower-05.5/index.html/"]
     ]]
   ];
   var overlay = document.createElement("div");
@@ -689,6 +692,52 @@
     e.preventDefault();
     open();
   });
+  /* パソコン版コンシェルジュ入口（2026-12-26）
+     スマホ・タブレットは下部バーにコンシェルジュがあるため、
+     バーが出ないパソコン表示のときだけ「予約状況」の隣に出す。
+     サブページは上部バー（sticky）の予約状況の左隣、
+     トップページは左下の予約状況フローティングの右隣。
+     全ページ共通の site.js から出すので各ページの貼り替えは不要で、
+     見た目もここで付けるため style.css の貼り替えも不要。 */
+  var faceSrc = (link.querySelector("img") ? link.querySelector("img").src :
+    "https://drive.google.com/thumbnail?id=1fXO7VgvY_e2V-NlGqqZzpPXtLsj0XgiO&sz=w200");
+  var pcStyle = document.createElement("style");
+  pcStyle.textContent =
+    ".pc-concierge-btn{display:none;align-items:center;gap:8px;flex:0 0 auto;" +
+    "min-height:44px;padding:5px 16px 5px 6px;border-radius:999px;cursor:pointer;" +
+    "background:var(--card);color:var(--terra-deep);border:1.5px solid var(--terra-soft);" +
+    "font-size:14px;font-weight:700;letter-spacing:.06em;line-height:1;white-space:nowrap;" +
+    "box-shadow:0 4px 14px rgba(66,40,15,.16);transition:background .2s ease,border-color .2s ease}" +
+    ".pc-concierge-btn:hover{background:var(--accent-soft);border-color:var(--terra)}" +
+    ".pc-concierge-btn img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:center 18%;display:block}" +
+    ".pc-concierge-btn.float-concierge{position:fixed;left:150px;bottom:26px;z-index:65}" +
+    "@media (min-width:821px){.pc-concierge-btn{display:inline-flex}}" +
+    "@media (min-width:821px) and (max-width:1400px) and (any-pointer:coarse){.pc-concierge-btn{display:none}}" +
+    ".avail-embed .pc-concierge-btn{display:none!important}";
+  document.head.appendChild(pcStyle);
+  var makePcBtn = function (extraClass) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "pc-concierge-btn" + (extraClass ? " " + extraClass : "");
+    b.setAttribute("aria-label", "コンシェルジュ案内を開く");
+    b.innerHTML = '<img src="' + faceSrc + '" alt="" /><span>コンシェルジュ</span>';
+    b.addEventListener("click", open);
+    return b;
+  };
+  var statusBtn = document.querySelector(".topbar .status-btn");
+  if (statusBtn) {
+    statusBtn.parentNode.insertBefore(makePcBtn(""), statusBtn);
+  }
+  var floatStatus = document.querySelector(".float-status");
+  if (floatStatus) {
+    var floatBtn = makePcBtn("float-concierge");
+    document.body.appendChild(floatBtn);
+    var placeFloatBtn = function () {
+      floatBtn.style.left = (floatStatus.offsetLeft + floatStatus.offsetWidth + 10) + "px";
+    };
+    placeFloatBtn();
+    window.addEventListener("resize", placeFloatBtn);
+  }
   var selectQuick = function (e) {
     var q = e.target.closest(".concierge-q");
     if (!q) return;
