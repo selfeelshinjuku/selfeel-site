@@ -1272,3 +1272,19 @@ footer.sub-foot nav a{padding:4px 2px}
   .concierge-q{padding:16px}
   .concierge-close{width:44px;height:44px}
 }
+
+/* タブレットの下部バー：顔が切れない形に（2026-12-26）
+   タイルが横長（240×88等）だと縦長の顔写真が上下に大きく
+   切れてしまうため、タブレット幅ではタイルを細く・高くして
+   中央寄せにする。スマホ（640px以下）は従来どおり。 */
+@media (min-width:641px) and (max-width:820px),
+       (min-width:821px) and (max-width:1400px) and (any-pointer:coarse){
+  .mobile-bar{justify-content:center;gap:10px;padding-left:16px;padding-right:16px}
+  .mobile-bar a{flex:0 1 132px;height:108px}
+  .mobile-bar a .bar-thumb{object-position:center 8%!important}
+  .mobile-bar a .bar-label{font-size:13px;padding-bottom:8px}
+  body.sub{padding-bottom:142px}
+  footer.site-foot{padding-bottom:152px}
+  .to-top{bottom:calc(142px + env(safe-area-inset-bottom))}
+  .float-status{bottom:calc(142px + env(safe-area-inset-bottom))}
+}
