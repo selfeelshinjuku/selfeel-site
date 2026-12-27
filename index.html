@@ -131,6 +131,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css?v=20261214" />
+<style>
+/* メニュー一覧カード：説明は冒頭3行まで表示し、「詳しく見る」で開閉（2026-12-27） */
+.menu-intro-wrap{margin:0 0 14px}
+.menu-intro-wrap .menu-intro{margin:0 0 14px}
+.menu-intro-wrap .menu-intro:last-child{margin-bottom:0}
+.menu-card:not(.is-open) .menu-intro-wrap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.menu-more[hidden]{display:none}
+.menu-toggle{appearance:none;display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:8px 18px;border:1px solid var(--terra);border-radius:999px;background:transparent;color:var(--terra-deep);font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:var(--terra);color:#fff}
+.menu-toggle-icon{font-size:11px;line-height:1;transition:transform .25s ease}
+.menu-card.is-open .menu-toggle-icon{transform:rotate(180deg)}
+.menu-courses li{padding:0}
+.menu-courses a{display:block;padding:5px 14px;border-radius:999px;color:inherit;text-decoration:none}
+.menu-courses a:hover,.menu-courses a:focus-visible{background:var(--terra);color:#fff}
+</style>
+<noscript><style>.menu-card:not(.is-open) .menu-intro-wrap{display:block;overflow:visible}.menu-more[hidden]{display:block}.menu-toggle{display:none}</style></noscript>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -346,69 +362,81 @@
     <div class="menu-grid reveal">
       <article class="menu-card">
         <div class="menu-head"><span class="s-num">01</span><div><p class="menu-latin">Body Care</p><h3>ボディ</h3></div></div>
-        <p class="menu-intro">からだの土台を整えるケアです。</p>
-        <p class="menu-intro">圧をかけて深くほぐす整体から、約30種のアロマから選ぶオイルトリートメント、足裏のケアやEMSまで。その日の疲れに合わせて選べます。</p>
+        <div class="menu-intro-wrap"><p class="menu-intro">からだの土台を整えるケアです。</p>
+        <p class="menu-intro">圧をかけて深くほぐす整体から、約30種のアロマから選ぶオイルトリートメント、足裏のケアやEMSまで。その日の疲れに合わせて選べます。</p></div>
+        <div class="menu-more" id="menuMore1" hidden>
         <p class="menu-courses-label">こんなコースがあります</p>
         <ul class="menu-courses">
-          <li>整体＋リフレクソロジー（リラックスセット）</li>
-          <li>フェイシャル</li>
-          <li>足裏角質ケア</li>
-          <li>リフレクソロジー</li>
-          <li>SIXPAD（医療グレードEMS）</li>
+          <li><a href="c06.html">整体＋リフレクソロジー（リラックスセット）</a></li>
+          <li><a href="c27.html">フェイシャル</a></li>
+          <li><a href="c05.html">足裏角質ケア</a></li>
+          <li><a href="c08.html">リフレクソロジー</a></li>
+          <li><a href="c04.html">SIXPAD（医療グレードEMS）</a></li>
         </ul>
         <div class="menu-links">
           <a href="men.html#cat-body">男性のコースを見る →</a>
           <a href="women.html#cat-body">女性のコースを見る →</a>
         </div>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menuMore1"><span class="menu-toggle-label">詳しく見る</span><span class="menu-toggle-icon" aria-hidden="true">▼</span></button>
       </article>
       <article class="menu-card">
         <div class="menu-head"><span class="s-num">02</span><div><p class="menu-latin">Total Care</p><h3>トータル</h3></div></div>
-        <p class="menu-intro">複数のケアを組み合わせた、トータルメンテナンスのコースです。</p>
-        <p class="menu-intro">フェイシャルやリフレクソロジーも入れて、たっぷりの時間でまるごと整えたい日に。</p>
+        <div class="menu-intro-wrap"><p class="menu-intro">複数のケアを組み合わせた、トータルメンテナンスのコースです。</p>
+        <p class="menu-intro">フェイシャルやリフレクソロジーも入れて、たっぷりの時間でまるごと整えたい日に。</p></div>
+        <div class="menu-more" id="menuMore2" hidden>
         <p class="menu-courses-label">こんなコースがあります</p>
         <ul class="menu-courses">
-          <li>シンデレラリラックス</li>
-          <li>リトルシンデレラ</li>
-          <li>メンズマックス</li>
-          <li>MDNAシンデレラ</li>
-          <li>メンズVIO脱毛アロマ</li>
+          <li><a href="c24.html">シンデレラリラックス</a></li>
+          <li><a href="c25.html">リトルシンデレラ</a></li>
+          <li><a href="c09.html">メンズマックス</a></li>
+          <li><a href="c26.html">MDNAシンデレラ</a></li>
+          <li><a href="c10.html">メンズVIO脱毛アロマ</a></li>
         </ul>
         <div class="menu-links">
           <a href="men.html#cat-total">男性のコースを見る →</a>
           <a href="women.html#cat-total">女性のコースを見る →</a>
         </div>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menuMore2"><span class="menu-toggle-label">詳しく見る</span><span class="menu-toggle-icon" aria-hidden="true">▼</span></button>
       </article>
       <article class="menu-card">
         <div class="menu-head"><span class="s-num">03</span><div><p class="menu-latin">Facial Care</p><h3>フェイシャル</h3></div></div>
-        <p class="menu-intro">お肌の状態に合わせたフェイシャルケアです。</p>
-        <p class="menu-intro">くすみや疲れた印象をリセットして、素肌の調子を整えます。施術後のメイクのノリの違いを実感いただけます。</p>
+        <div class="menu-intro-wrap"><p class="menu-intro">お肌の状態に合わせたフェイシャルケアです。</p>
+        <p class="menu-intro">くすみや疲れた印象をリセットして、素肌の調子を整えます。施術後のメイクのノリの違いを実感いただけます。</p></div>
+        <div class="menu-more" id="menuMore3" hidden>
         <p class="menu-courses-label">こんなコースがあります</p>
         <ul class="menu-courses">
-          <li>シンデレラフェイシャル</li>
-          <li>MDNAフェイシャル</li>
-          <li>ロイヤルフェイシャル</li>
-          <li>ベーシックフェイシャル</li>
+          <li><a href="c27.html">シンデレラフェイシャル</a></li>
+          <li><a href="c28.html">MDNAフェイシャル</a></li>
+          <li><a href="c13.html">ロイヤルフェイシャル</a></li>
+          <li><a href="c11.html">ベーシックフェイシャル</a></li>
         </ul>
         <div class="menu-links">
           <a href="men.html#cat-face">男性のコースを見る →</a>
           <a href="women.html#cat-face">女性のコースを見る →</a>
         </div>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menuMore3"><span class="menu-toggle-label">詳しく見る</span><span class="menu-toggle-icon" aria-hidden="true">▼</span></button>
       </article>
       <article class="menu-card" id="mental">
         <div class="menu-head"><span class="s-num">04</span><div><p class="menu-latin">Mental Care</p><h3>メンタル</h3></div></div>
-        <p class="menu-intro">心に寄り添う、セルフィールならではのケアです。</p>
-        <p class="menu-intro">色や形で気持ちを表現するアートセラピーと、施術を組み合わせたコースをご用意しています。</p>
+        <div class="menu-intro-wrap"><p class="menu-intro">心に寄り添う、セルフィールならではのケアです。</p>
+        <p class="menu-intro">色や形で気持ちを表現するアートセラピーと、施術を組み合わせたコースをご用意しています。</p></div>
+        <div class="menu-more" id="menuMore4" hidden>
         <p class="menu-courses-label">こんなコースがあります</p>
         <ul class="menu-courses">
-          <li>アートセラピー</li>
-          <li>アート＆クラフトセラピー</li>
-          <li>アート＆リラックスセット</li>
-          <li>アート＆ヘッドセラピー</li>
+          <li><a href="c14.html">アートセラピー</a></li>
+          <li><a href="c15.html">アート＆クラフトセラピー</a></li>
+          <li><a href="c16.html">アート＆リラックスセット</a></li>
+          <li><a href="c18.html">アート＆ヘッドセラピー</a></li>
         </ul>
         <div class="menu-links">
           <a href="men.html#cat-mental">男性のコースを見る →</a>
           <a href="women.html#cat-mental">女性のコースを見る →</a>
         </div>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menuMore4"><span class="menu-toggle-label">詳しく見る</span><span class="menu-toggle-icon" aria-hidden="true">▼</span></button>
       </article>
     </div>
     <div class="svc-photo-row reveal">
@@ -499,14 +527,6 @@
         <img src="sideu-logo.png" alt="SIDE-U" loading="lazy" />
       </a>
       <p class="sideu-lead">ロゴをタップすると、SIDE-Uのお家へご案内します。</p>
-      <p class="sideu-rooms-label">各お部屋へは、こちらから直接どうぞ。</p>
-      <div class="sideu-rooms">
-        <a href="https://selfeelshinjuku.github.io/uranai-10/index.html/" target="_blank" rel="noopener">占いコンシェルジュ</a>
-        <a href="https://selfeelshinjuku.github.io/selflower-05.5/index.html/" target="_blank" rel="noopener">セルフラワー</a>
-        <a href="https://selfeelshinjuku.github.io/hot-switch/" target="_blank" rel="noopener">ほっとスイッチ</a>
-        <a href="https://selfeelshinjuku.github.io/selfeel-music/" target="_blank" rel="noopener">ヒーリング音楽</a>
-        <a href="https://selfeelshinjuku.github.io/selfeel-pops/" target="_blank" rel="noopener">ポピュラー音楽</a>
-      </div>
       <div class="sideu-treasure">
         <p class="sideu-treasure-title">✨ 宝探しと、訪問スタンプ 🌸</p>
         <p class="sideu-treasure-lead">SIDE-Uでは、毎日楽しめる宝探しゲームと、<br />訪問スタンプが楽しめます。</p>
@@ -530,7 +550,6 @@
     </div>
   </div>
 </section>
-
 
 <!-- ===== 今日のselfeelガチャ ===== -->
 <section class="gacha-sec" id="selfeel-gacha" aria-label="今日のselfeelガチャ">
@@ -593,29 +612,6 @@ document.getElementById("gacha-draw").addEventListener("click",function(){
 });
 })();
 </script>
-</section>
-
-<section class="page-sec" id="tsubuyaki">
-  <div class="wrap">
-    <div class="sec-head-lg reveal">
-      <p class="latin">Tsubuyaki</p>
-      <h2>ミニふじくんのつぶやき</h2>
-      <p>そばで見ているミニふじくんと、アシスタントのむせちゃんが、サロンの日常や藤永のことを、軽くつぶやいています。</p>
-      <div class="rule"></div>
-    </div>
-    <div class="ts-chars reveal">
-      <figure class="ts-char">
-        <img src="https://drive.google.com/thumbnail?id=1fXO7VgvY_e2V-NlGqqZzpPXtLsj0XgiO&sz=w800" alt="ミニふじくん" loading="lazy" data-img-common="fujikun" />
-        <figcaption><span class="ts-char-name">ミニふじくん</span><span class="ts-char-role">コンシェルジュ</span></figcaption>
-      </figure>
-      <figure class="ts-char">
-        <img src="https://drive.google.com/thumbnail?id=1jKrkzPXG2GGWguTdrBj2g6aCy08Ks6BZ&sz=w800" alt="むせちゃん" loading="lazy" data-img-common="musechan" />
-        <figcaption><span class="ts-char-name">むせちゃん</span><span class="ts-char-role">アシスタント</span></figcaption>
-      </figure>
-    </div>
-    <div class="ts-list reveal" data-tsubuyaki data-limit="3"></div>
-    <p class="news-more"><a href="tsubuyaki.html">つぶやきをもっと見る →</a></p>
-  </div>
 </section>
 
 <section class="page-sec" id="faq">
@@ -798,7 +794,77 @@ document.getElementById("gacha-draw").addEventListener("click",function(){
   <a class="primary" href="https://selfeelshinjuku.github.io/yoyaku2/" target="_blank" rel="noopener"><span class="bar-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5" /><path d="M3 9.5h18" /><path d="M8 2.8v3.4M16 2.8v3.4" /></svg></span><span class="bar-label">予約フォーム</span></a>
 </nav>
 
-<script src="tsubuyaki.js?v=20261209-1"></script>
 <script src="site.js?v=20261217b"></script>
+<script>
+/* トップのコンセプト写真を、予約マスター「トップ画像」シートの期間設定で入れ替える。
+   期間外・シート未設定・取得失敗のときは通常画像のまま。
+   期間が重なった場合はシートの下の行が優先。日付判定は日本時間。 */
+(function () {
+  var img = document.querySelector(".concept-photo img");
+  if (!img) return;
+  var GAS_URL = "https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+  var chosen = null;
+  function todayJst() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      return d.getUTCFullYear() + "-" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + d.getUTCDate()).slice(-2);
+    }
+  }
+  function pick(list) {
+    if (!list || !list.length) return null;
+    var today = todayJst(), hit = null;
+    list.forEach(function (it) {
+      if (!it || !it.url) return;
+      if (it.start && today < it.start) return;
+      if (it.end && today > it.end) return;
+      hit = it;
+    });
+    return hit;
+  }
+  function apply() {
+    if (!chosen) return;
+    if (img.getAttribute("src") !== chosen.url) {
+      img.removeAttribute("srcset");
+      img.removeAttribute("sizes");
+      img.setAttribute("src", chosen.url);
+    }
+    if (chosen.alt) img.setAttribute("alt", chosen.alt);
+  }
+  function use(data) {
+    var hit = pick(data && data.topImages);
+    if (hit) { chosen = hit; apply(); }
+  }
+  /* 共通スクリプトの画像解決が後から通常画像へ戻すことがあるため、しばらく見張る */
+  if ("MutationObserver" in window) {
+    new MutationObserver(function () { apply(); })
+      .observe(img, { attributes: true, attributeFilter: ["src"] });
+  }
+  [800, 2000, 5000].forEach(function (ms) { setTimeout(apply, ms); });
+  try {
+    var cached = localStorage.getItem("selfeel-live-v2");
+    if (cached) use(JSON.parse(cached));
+  } catch (e) {}
+  fetch(GAS_URL).then(function (r) { return r.ok ? r.json() : null; })
+    .then(use).catch(function () {});
+})();
+</script>
+<script>
+(function () {
+  var buttons = document.querySelectorAll(".menu-toggle");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var card = btn.closest(".menu-card");
+      var more = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!card || !more) return;
+      var open = card.classList.toggle("is-open");
+      more.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.querySelector(".menu-toggle-label").textContent = open ? "閉じる" : "詳しく見る";
+    });
+  });
+})();
+</script>
 </body>
 </html>
