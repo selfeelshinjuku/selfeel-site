@@ -842,3 +842,23 @@
     if (a) decorate(a);
   }, true);
 })();
+
+/* フッターの「ミニふじくんのつぶやき」リンクを除去（2026-12-28）
+   全111ページのフッター（footer.sub-foot > nav 直下）に同じリンクが
+   入っているため、HTMLを111ファイル貼り替えず、共通のここで消す。
+   リンク単体で囲む要素はないので、消しても空の枠は残らず、
+   nav は flex（折り返し・中央寄せ）のため残りが詰まって並び直すだけ。
+   フッター内かつリンク先が tsubuyaki.html かつ表示文字が一致するもの
+   だけを消すので、本文中の「つぶやき」リンク等には触れない。
+   site.js は各ページの </body> 直前で読み込まれるため、
+   フッターは読み込み時点で存在する。 */
+(function () {
+  "use strict";
+  document.querySelectorAll("footer a[href]").forEach(function (a) {
+    var href = (a.getAttribute("href") || "").split(/[?#]/)[0];
+    if (/(^|\/)tsubuyaki\.html$/.test(href) &&
+        a.textContent.trim() === "ミニふじくんのつぶやき") {
+      a.remove();
+    }
+  });
+})();
