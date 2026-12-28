@@ -760,3 +760,85 @@
   });
 })();
 
+/* 直前のサイト・訪問回数・滞在時間の記録と予約フォームへの引き継ぎ（2026-12-28）
+   外部サイト（Google検索・Instagram・selfeel.org等）からサロンサイトへ
+   来たとき、直前のサイトを同じタブ内で覚える。サイト内移動では上書きしない。
+   あわせて、同じブラウザでの訪問回数（タブを開き直すたびに1回）・初回訪問日・
+   今回の訪問開始時刻を記録する。予約フォーム（yoyaku2）へのリンクに
+   ?ref=&vc=&vf=&vs= として付け、申込通知メール（サロン宛て）だけに
+   表示される。画面には出ない。
+   検索の言葉は取得できない。直前が分からない場合は unknown（不明）。 */
+(function () {
+  "use strict";
+  function validRef(v) {
+    return /^[a-z0-9][a-z0-9.-]{0,63}$/.test(v || "") ? v : "";
+  }
+  function refFromReferrer(refUrl) {
+    try {
+      if (!refUrl) return "";
+      var u = new URL(refUrl);
+      var host = u.hostname.toLowerCase();
+      if (host === "selfeel.net" || host === "www.selfeel.net") return ""; // サイト内移動
+      if (host === "selfeelshinjuku.github.io") {
+        var seg = (u.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
+        return seg === "yoyaku2" ? "" : validRef(seg);
+      }
+      return validRef(host);
+    } catch (e) { return ""; }
+  }
+  var stored = "";
+  try { stored = validRef(sessionStorage.getItem("selfeel_ref") || ""); } catch (e) {}
+  var fromOutside = refFromReferrer(document.referrer);
+  if (fromOutside) {
+    // 外部から入ってきたときは、その直前サイトを記録する
+    stored = fromOutside;
+    try { sessionStorage.setItem("selfeel_ref", stored); } catch (e) {}
+  } else if (!stored) {
+    stored = "unknown";
+    try { sessionStorage.setItem("selfeel_ref", stored); } catch (e) {}
+  }
+  // 訪問回数・初回訪問日・今回の訪問開始時刻（同じブラウザでの記録）
+  // サイト内を何ページ見ても1回。タブを閉じて開き直すと次の訪問として数える。
+  var visitCount = 0, firstVisit = "", visitStart = 0;
+  function todayStr(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  try {
+    var nowMs = Date.now();
+    var sessStart = Number(sessionStorage.getItem("selfeel_visit_start") || 0);
+    visitCount = parseInt(localStorage.getItem("selfeel_visit_count") || "0", 10) || 0;
+    firstVisit = localStorage.getItem("selfeel_first_visit") || "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(firstVisit)) firstVisit = "";
+    if (!sessStart || sessStart > nowMs) {
+      visitCount += 1;
+      if (!firstVisit) firstVisit = todayStr(new Date(nowMs));
+      sessStart = nowMs;
+      localStorage.setItem("selfeel_visit_count", String(visitCount));
+      localStorage.setItem("selfeel_first_visit", firstVisit);
+      sessionStorage.setItem("selfeel_visit_start", String(sessStart));
+    }
+    if (visitCount < 1) { visitCount = 1; firstVisit = todayStr(new Date(nowMs)); }
+    visitStart = Math.floor(sessStart / 1000);
+  } catch (e) {}
+  function decorate(a) {
+    try {
+      var u = new URL(a.href);
+      if (u.hostname !== "selfeelshinjuku.github.io") return;
+      if (u.pathname.indexOf("/yoyaku2") !== 0) return;
+      var changed = false;
+      if (u.searchParams.get("ref") !== stored) { u.searchParams.set("ref", stored); changed = true; }
+      if (visitCount > 0 && firstVisit && visitStart > 0) {
+        if (u.searchParams.get("vc") !== String(visitCount)) { u.searchParams.set("vc", String(visitCount)); changed = true; }
+        if (u.searchParams.get("vf") !== firstVisit) { u.searchParams.set("vf", firstVisit); changed = true; }
+        if (u.searchParams.get("vs") !== String(visitStart)) { u.searchParams.set("vs", String(visitStart)); changed = true; }
+      }
+      if (changed) a.href = u.toString();
+    } catch (e) {}
+  }
+  document.querySelectorAll('a[href*="yoyaku2"]').forEach(decorate);
+  // 後からhrefが書き換わるリンク（コース詳細の予約ボタン等）にも付ける
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (a) decorate(a);
+  }, true);
+})();
