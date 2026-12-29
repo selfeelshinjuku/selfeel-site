@@ -154,6 +154,18 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
+  function newsTextHtml(t) {
+    var re = /https?:\/\/[^\s<>"'）】」]+/g;
+    var out = "", last = 0, m;
+    while ((m = re.exec(t)) !== null) {
+      var url = m[0].replace(/[、。,.!?！？]+$/, "");
+      out += escHtml(t.slice(last, m.index));
+      out += '<a href="' + escHtml(url) + '" style="color:#d96c2c;text-decoration:underline;word-break:break-all;">' + escHtml(url) + "</a>";
+      last = m.index + url.length;
+    }
+    out += escHtml(t.slice(last));
+    return out;
+  }
   function newsBodyHtml(body) {
     var lines = String(body == null ? "" : body).split(/\r?\n/);
     var out = [];
@@ -161,7 +173,7 @@
     function flush() {
       if (list.length) {
         out.push('<ul class="news-lines">' + list.map(function (t) {
-          return "<li>" + escHtml(t) + "</li>";
+          return "<li>" + newsTextHtml(t) + "</li>";
         }).join("") + "</ul>");
         list = [];
       }
@@ -169,7 +181,7 @@
     lines.forEach(function (raw) {
       var t = raw.trim();
       if (!t) { flush(); return; }
-      if (/[。！？!?]$/.test(t)) { flush(); out.push("<p>" + escHtml(t) + "</p>"); }
+      if (/[。！？!?]$/.test(t)) { flush(); out.push("<p>" + newsTextHtml(t) + "</p>"); }
       else list.push(t);
     });
     flush();
