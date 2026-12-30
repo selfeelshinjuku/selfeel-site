@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Guide｜セルフィール新宿</title>
+<style>body{margin:0;background:#f7efe6;color:#4a3428;font-family:"Hiragino Mincho ProN",serif;line-height:1.9}
+.wrap{max-width:760px;margin:auto;padding:28px 18px 60px}h1{font-size:28px}h2{color:#b3541e;margin-top:34px}
+.card{background:#fff;border:1px solid #e8d5c3;border-radius:16px;padding:18px;margin:14px 0}
+.en{color:#6b5748}.btn{display:block;text-align:center;background:#d96c2c;color:#fff;text-decoration:none;border-radius:999px;padding:14px;margin:12px 0;font-weight:bold}
+.badge{display:inline-block;border:2px solid #d96c2c;border-radius:999px;padding:8px 14px;margin:5px;color:#8a4b24;text-decoration:none}
+</style></head><body><div class="wrap">
+<h1>セルフィール新宿<br>English Guide</h1>
+<p>西新宿のプライベートリラクゼーションサロンです。<br>
+<span class="en">A private relaxation salon in Nishi-Shinjuku, Tokyo.</span></p>
+<p>施術者は男性セラピスト1名です。日本語での対応となります。<br>
+<span class="en">One male therapist. Service is in Japanese. Please use this page to communicate with us.</span></p>
+
+<h2>主要コース / Main Courses</h2>
+<h3>男性 / For Men</h3><div id="menCourses">読み込み中…</div>
+<h3>女性 / For Women</h3><div id="womenCourses">読み込み中…</div>
+<script>
+const GAS="https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+const EN={"メンズアロマ":"Men's Aroma","筋膜オイルリンパ整体":"Fascia Oil Lymph Care","リラックスセット":"Relax Set","シンデレラリラックス":"Cinderella Relax"};
+function render(el,names,courses){
+ el.innerHTML=names.map(function(name){
+  const c=courses.find(function(x){return x.name===name;});
+  if(!c) return '<div class="card"><b>'+name+'</b></div>';
+  const rows=c.variants.map(function(v){return v.time+'分 / '+v.time+' min　¥'+Number(v.price).toLocaleString();}).join('<br>');
+  return '<div class="card"><b>'+name+' / '+(EN[name]||'')+'</b><br>'+rows+'</div>';
+ }).join('');
+}
+fetch(GAS).then(function(r){return r.json();}).then(function(d){
+ render(document.getElementById('menCourses'),["メンズアロマ","筋膜オイルリンパ整体"],d.courses||[]);
+ render(document.getElementById('womenCourses'),["リラックスセット","シンデレラリラックス"],d.courses||[]);
+}).catch(function(){
+ document.getElementById('menCourses').textContent='料金は予約フォームでご確認ください。';
+ document.getElementById('womenCourses').textContent='料金は予約フォームでご確認ください。';
+});
+</script>
+<h2>予約方法 / How to Book</h2>
+<p>初めての方は予約フォームからお申し込みください。<br>
+<span class="en">First-time guests: please book through the reservation form.</span></p>
+<p>確認メールが届いたら、内容をご確認のうえ、確認リンクを押してください。押していただくまでは予約は確定しません。<br>
+<span class="en">After applying, you will receive a confirmation email. Please press the confirmation link in the email. Your reservation is not confirmed until you press it.</span></p>
+<p><b>※予約フォームと予約状況は日本語のみです。</b><br><span class="en">The reservation form and availability page are in Japanese only.</span></p>
+<a class="btn" href="https://selfeelshinjuku.github.io/yoyaku2/">予約フォーム / Reservation Form</a>
+<a class="btn" href="https://selfeel.net/availability.html">予約状況 / Availability</a>
+
+<div class="card" style="border:3px solid #c0392b;background:#fff5f5">
+<h2 style="color:#c0392b;margin-top:0">注意事項 / Important Rules</h2>
+<p><b>来店時間は施術開始の10分前を厳守してください。</b><br><span class="en">Please arrive exactly 10 minutes before your treatment start time.</span></p>
+<p><b>予約なしで直接の来店は厳禁です。</b><br><span class="en">Walk-ins without a reservation are strictly prohibited.</span></p>
+<p><b>前日22時以降の予約には、直前予約料1,000円が加算されます。</b><br><span class="en">Reservations made after 10:00 p.m. on the previous day incur a last-minute booking fee of ¥1,000.</span></p>
+</div>
+<h2>キャンセルポリシー / Cancellation Policy</h2>
+<p>変更・キャンセルは、できるだけ早くご連絡ください。<br>
+<span class="en">Please contact us as early as possible to change or cancel.</span></p>
+<p>無断キャンセルはご遠慮ください。今後のご予約をお断りする場合があります。<br>
+<span class="en">No-shows may result in refusal of future reservations.</span></p>
+<p>日本在住でない方は、確認メールへの返信と確認リンクの操作を必ずお願いいたします。確認が取れない場合は、ご予約を承れない場合があります。<br>
+<span class="en">Guests who do not live in Japan must reply to our confirmation email and press the confirmation link. Without confirmation, we may not be able to accept your reservation.</span></p>
+
+<h2>場所・営業時間 / Location & Hours</h2>
+<p>東京都新宿区西新宿8-15-15 カトルセゾンミヤギノ502<br>
+丸ノ内線 西新宿駅1番出口から徒歩約3分<br>
+11:00〜22:00（最終開始20:00）・不定休</p>
+<p class="en">8-15-15 Nishi-Shinjuku, Shinjuku-ku, Tokyo<br>
+About 3 minutes from Nishi-Shinjuku Station, Exit 1 (Marunouchi Line)<br>
+11:00–22:00 (last start 20:00), irregular holidays</p>
+</div></body></html>
