@@ -874,3 +874,15 @@
     }
   });
 })();
+
+/* フッターに English Guide リンク追加（2026-12-30） */
+(function () {
+  "use strict";
+  document.querySelectorAll("footer nav").forEach(function (nav) {
+    if (nav.querySelector('a[href$="english.html"]')) return;
+    var a = document.createElement("a");
+    a.href = "english.html";
+    a.textContent = "English Guide";
+    nav.appendChild(a);
+  });
+})();
