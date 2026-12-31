@@ -210,7 +210,13 @@
     <a class="btn-status" href="availability.html" data-avail-open>予約状況</a>
   </nav>
 </header>
-<a id="miniCal" href="availability.html" style="display:block;max-width:760px;margin:10px auto 0;background:rgba(255,250,243,.96);color:#4a3525;border-radius:12px;padding:8px 10px 6px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)">
+
+<div class="hero">
+  <img class="bg" src="https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1200" srcset="https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w800 800w, https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1200 1200w, https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1600 1600w, https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w2000 2000w" sizes="100vw" fetchpriority="high" alt="キャンドルの灯りに包まれた、静かな施術室" data-img-common="hero" />
+  <div class="v-text">西新宿の隠れ家サロン</div>
+  <div class="hero-inner">
+    <div class="wrap">
+      <a id="miniCal" href="availability.html" style="display:block;max-width:760px;margin:10px auto 0;background:rgba(255,250,243,.96);color:#4a3525;border-radius:12px;padding:8px 10px 6px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)">
 <div style="font-size:11px;text-align:center;color:#8a6f5c">空き具合（タップで詳しく）　◎空きあり　△キャンセル待ち　✕受付終了・お休み</div>
 <div id="miniCalGrid" style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-top:2px"><div style="grid-column:1/-1;font-size:12px;color:#8a6f5c">読み込み中…</div></div>
 </a>
@@ -231,13 +237,7 @@ fetch(GAS).then(function(r){return r.json()}).then(function(d){
 }).catch(function(){document.getElementById('miniCal').style.display='none'});
 })();
 </script>
-
-<div class="hero">
-  <img class="bg" src="https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1200" srcset="https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w800 800w, https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1200 1200w, https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w1600 1600w, https://drive.google.com/thumbnail?id=1p-QF_jjMCJhj3Eh04HN0trHk4JgwfXdt&sz=w2000 2000w" sizes="100vw" fetchpriority="high" alt="キャンドルの灯りに包まれた、静かな施術室" data-img-common="hero" />
-  <div class="v-text">西新宿の隠れ家サロン</div>
-  <div class="hero-inner">
-    <div class="wrap">
-      <p class="place">NISHI-SHINJUKU, TOKYO — PRIVATE SALON</p>
+<p class="place">NISHI-SHINJUKU, TOKYO — PRIVATE SALON</p>
       <h1>都会の真ん中で、<br />深呼吸のできる場所。
         <span class="thin">— お一人さま貸切の、静かな時間 —</span>
       </h1>
