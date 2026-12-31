@@ -215,7 +215,7 @@ fetch(GAS).then(function(r){return r.json();}).then(function(d){
    else if(v.ranges){st=v.ranges.map(function(r){return '<b style="color:#b3541e;font-size:1.22em">'+fmt(r[0])+'〜'+fmt(r[1])+'</b><br>ご予約受付中';}).join('<br>')+(v.waitlist?'<br><span style="color:#8a6f5c;font-size:.82em">その他の時間はキャンセル待ち受付中</span>':'');}
    else if(v.full&&v.waitlist){st='キャンセル待ち受付中';}
    else if(v.full){cls='color:#666';st='受付を締め切りました';}
-   return '<div style="border-bottom:1px solid #ead9c8;padding:12px 4px;'+cls+'"><div style="font-weight:bold;white-space:nowrap;font-size:1.18em">'+(+p[1])+'月'+(+p[2])+'日（'+wd+'）</div><div style="padding-left:3em">'+st+'</div></div>';
+   return '<div style="border-bottom:1px solid #ead9c8;padding:12px 4px;'+cls+'"><div style="font-weight:bold;white-space:nowrap;font-size:1.18em">'+(+p[1])+'月'+(+p[2])+'日（'+(v.holiday?'祝・':'')+wd+'）</div><div style="padding-left:3em">'+st+'</div></div>';
   }).join('');
   return '<div class="doc" style="border:1px solid #e8d5c3;border-radius:14px;padding:8px 16px;margin:12px 0">'+rows+'</div>';
  }).join('')||'<p>予約状況は準備中です。</p>';
