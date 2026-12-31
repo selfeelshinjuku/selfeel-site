@@ -229,7 +229,7 @@ fetch(GAS).then(function(r){return r.json()}).then(function(d){
   var key=dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2);
   var label=i===0?'今日':i===1?'明日':(dt.getMonth()+1)+'/'+dt.getDate();
   var v=a[key];var mark='✕',color='#bbb';
-  if(v&&v.ranges){var tot=0;for(var j=0;j<v.ranges.length;j++){tot+=v.ranges[j][1]-v.ranges[j][0]}if(tot>=360){mark='◎';color='#d96c2c'}else if(tot>=240){mark='◯';color='#d96c2c'}else{mark='△';color='#b08a5a'}}else if(v&&v.full&&v.waitlist){mark='△';color='#b08a5a'}else if(!v){mark='−'}
+  if(v&&v.ranges){var tot=0;for(var j=0;j<v.ranges.length;j++){tot+=v.ranges[j][1]-v.ranges[j][0]}if(tot>=300){mark='◎';color='#d96c2c'}else if(tot>=180){mark='◯';color='#d96c2c'}else{mark='△';color='#b08a5a'}}else if(v&&v.full&&v.waitlist){mark='△';color='#b08a5a'}else if(!v){mark='−'}
   h+='<div><div style="font-size:13px;font-weight:bold">'+label+'</div><div style="font-size:19px;line-height:1.25;color:'+color+'">'+mark+'</div></div>';
  }
  document.getElementById('miniCalGrid').innerHTML=h;
